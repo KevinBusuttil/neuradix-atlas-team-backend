@@ -1,5 +1,7 @@
 # Atlas Team Rust Backend
 
+The [backend evolution guide](docs/evolution/README.md) links the canonical Atlas architecture, P0–P7 plan and Claude Code Phase 0 prompt. It defines this repository's role in preserving existing posting behaviour while developing a reusable Rust business core. Solo remains standalone and fully usable offline; it must not become dependent on this server. The historical implementation phases below are distinct from the new evolution phases.
+
 The Neuradix Atlas Team backend: the always-on counterpart to the local-first
 Flutter client. **Phase 2** provides identity (companies, users, memberships,
 devices), the per-company **mutation-log sync** the client's `CloudAdapter`
