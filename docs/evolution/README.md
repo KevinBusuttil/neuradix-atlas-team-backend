@@ -2,7 +2,7 @@
 
 The canonical documents live in Atlas Hub:
 
-- [Architecture revision 0.2](https://github.com/KevinBusuttil/mercantis.hub.flutter/blob/main/docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md)
+- [Architecture revision 0.3](https://github.com/KevinBusuttil/mercantis.hub.flutter/blob/main/docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md)
 - [P0–P7 implementation plan](https://github.com/KevinBusuttil/mercantis.hub.flutter/blob/main/docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md)
 - [Claude Code Phase 0 prompt](https://github.com/KevinBusuttil/mercantis.hub.flutter/blob/main/docs/evolution/CLAUDE_CODE_PHASE_0.md)
 
@@ -11,6 +11,8 @@ Maintain those documents in Hub; do not introduce independent copies here. Evolu
 ## Phase 0 in this repository
 
 Inventory official commands, role/company checks, PostgreSQL migrations, posting/numbering/idempotency boundaries, GL/stock/party/tax/settlement records, current valuation and rounding, sync protocols, external-adapter boundaries, backup/restore and existing automated evidence. Record exact API/schema/protocol versions and the backend revision pinned by Hub.
+
+Include the plan's ACC-01–ACC-08 cases: physical/financial allocation and partial interim clearing, later cost settlement, distinct count/cost/write-down commands, CFO reconciliation and constrained historical imports preserving original postings. Record supported baseline results and future gaps separately; do not implement these new rules or an import engine during P0. Core Solo calculation/reporting capability must remain independent of this server.
 
 Use disposable local databases and existing fixtures to establish the baseline where tools permit. Record which results come from MemStore, PostgreSQL, static inspection, historical CI or current execution. Contribute exact references to Hub's `docs/evolution/phase-0/` catalogue. Do not treat successful code compilation as pilot acceptance.
 
