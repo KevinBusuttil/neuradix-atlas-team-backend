@@ -8,6 +8,16 @@ are maintained in Team and mirrored in Solo. Use the same requirements; do not
 create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 owns sequencing and the single candidate scope/evidence record.
 
+The [user functional specification and screens](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/USER_FUNCTIONAL_SPECIFICATION.md)
+adds 82 proposed screen families, including 72 Team families, without changing
+posting ownership or the financial/stock contracts. For each enabled Team screen,
+map required data, permissions, source allocations, command/recovery outcomes and
+report drill-down to actual backend endpoints and exact candidate evidence.
+The [structured screen catalogue](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/screens/SCREEN_CATALOG.json)
+is the shared interaction contract. Draft/offline UI state cannot claim server
+posting success. Optional modules remain selected and qualified; dedicated Solo
+interface work remains later. No screen milestone or automatic CI is added.
+
 ## Two milestones
 
 | Milestone | Backend work | Exit evidence |
