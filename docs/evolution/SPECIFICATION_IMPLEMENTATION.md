@@ -2,7 +2,7 @@
 
 31 December 2026 · Target mapping; no new runtime implementation or acceptance claimed.
 
-The canonical [functional/technical specification v1.2](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The canonical [functional/technical specification v1.3](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [register index](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 are maintained in Team and mirrored in Solo. Use the same requirements; do not
 create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
@@ -48,6 +48,8 @@ bounded stock conversion, standard-cost returnables, interunit stock effects and
 profile-specific physical/negative-stock behaviour. Preserve classification-zero
 history and resolve the source context; zero does not mean no GL. Configuration
 and usage review is not source-to-voucher or implementation acceptance.
+
+Apply the [follow-up implementation handoff](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/POSTING_QUALIFICATION_FINDINGS.md): qualify both selected rebate outcomes, internal warehouse/transit and reversible BOM conversion; preserve cost cancellation lineage and signed corrections; resolve standard-cost settlement/GL roles through exact source links. Complete voucher output review is not source fixture or runtime acceptance. Start bounded work without another broad usage extract.
 
 ## Technical obligations
 
