@@ -32,3 +32,10 @@ Keep reference-customer identities, account mappings, dates and source symbols i
 private deployment/adapter configuration. The first live customer uses the same
 commercial Team build; qualify two distinct synthetic profiles and a fresh book.
 Product release and customer data/cutover acceptance remain separate.
+
+Use the M3-Txx/M4-Txx execution issues in the Team repository and its canonical
+`docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md`. Backend work is assigned an
+owner area there; do not duplicate the task list here. After an increment update
+the issue and baseline together, distinguishing completed/partial/outstanding
+implementation from exact-revision executed tests, historical evidence and
+unverified paths. Close only tasks whose bounded exit conditions passed.

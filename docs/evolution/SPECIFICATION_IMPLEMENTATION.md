@@ -1,5 +1,7 @@
 # Atlas Team backend — specification implementation
 
+**Current M3/M4 execution status:** the [canonical task register and evidence ledger](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) contains all 47 app/backend work packages. Use [M3 coordination](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/1) and [M4 coordination](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/2); backend-owned tasks live in the Team repository to avoid duplicate backlogs. M3: 3 completed, 28 partial, 5 outstanding. M4: 0 completed, 7 partial, 4 outstanding. Neither milestone is complete. Update evidence with exact server/client/pin revisions; historical container checks are not current pilot acceptance. CI remains manual-only.
+
 31 December 2026 · Target mapping; no new runtime implementation or acceptance claimed.
 
 The canonical [functional/technical specification v1.3](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
