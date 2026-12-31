@@ -2,7 +2,7 @@
 
 31 December 2026 · Target mapping; no new runtime implementation or acceptance claimed.
 
-The canonical [functional/technical specification v1.1](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The canonical [functional/technical specification v1.2](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [register index](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 are maintained in Team and mirrored in Solo. Use the same requirements; do not
 create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
@@ -41,6 +41,13 @@ Use the [AX settings and actual-usage extraction guide](https://github.com/Kevin
 to obtain configuration/usage evidence before choosing exact posting modes. Real
 extracts stay private; only generic requirements and synthetic fixtures enter
 the product repositories. This is M3 qualification work, not a new milestone.
+
+Apply the [initial common posting profile](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/INITIAL_COMMON_POSTING_PROFILE.md)
+inside M3: ordinary returns independent of POS activation, selected rebate-to-AP,
+bounded stock conversion, standard-cost returnables, interunit stock effects and
+profile-specific physical/negative-stock behaviour. Preserve classification-zero
+history and resolve the source context; zero does not mean no GL. Configuration
+and usage review is not source-to-voucher or implementation acceptance.
 
 ## Technical obligations
 

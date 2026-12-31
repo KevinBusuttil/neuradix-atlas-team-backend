@@ -13,7 +13,7 @@ release or device/pilot gate.
 
 The canonical product documents now live in the integrated Atlas Team application, with identical versioned copies in Atlas Solo:
 
-- [Specification v1.1 and registers](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
+- [Specification v1.2 and registers](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 - [Backend specification implementation](SPECIFICATION_IMPLEMENTATION.md)
 - [Architecture revision 0.10](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md)
 - [Implementation plan revision 1.8 — M0 and P0–P7](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md)
