@@ -5,15 +5,22 @@
 name: CI
 
 on:
-  push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
+
+# Milestone-only CI. Local checks remain required during implementation.
+concurrency:
+  group: backend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 env:
   CARGO_TERM_COLOR: always
 
 jobs:
   test-mem:
+    timeout-minutes: 35
     name: fmt, clippy, tests (MemStore)
     runs-on: ubuntu-latest
     steps:
@@ -29,6 +36,7 @@ jobs:
         run: cargo test
 
   test-postgres:
+    timeout-minutes: 35
     name: tests (PgStore, postgres:16)
     runs-on: ubuntu-latest
     services:
@@ -56,13 +64,14 @@ jobs:
           ATLAS_TEST_DATABASE_URL: postgres://atlas:atlas@localhost:5432/atlas
         run: cargo test
 
-  # Disaster recovery, proven on every change: seed a company through the
+  # Disaster recovery, required at milestone/release checkpoints: seed a company through the
   # real API on PostgreSQL, take an encrypted backup with scripts/backup.sh,
   # then scripts/restore_drill.sh restores it into a separate, freshly
   # initdb'd PostgreSQL instance, checks the accounting/stock/numbering/log
   # invariants and row counts, boots the backend on the restored data and
   # resyncs a device's full log through it.
   restore-drill:
+    timeout-minutes: 45
     name: restore drill (backup → isolated PostgreSQL → verify)
     runs-on: ubuntu-latest
     services:
@@ -115,4 +124,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: restore-drill-report
+          retention-days: 7
           path: drill-reports/

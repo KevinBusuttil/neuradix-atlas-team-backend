@@ -1,5 +1,9 @@
 # Atlas Team Rust Backend
 
+**Implementation cadence:** two active Team milestones (RC and 1.0), frequent
+local checks and manual hosted validation at milestone candidates. See
+[CI policy](docs/CI_POLICY.md); pushes and PRs no longer start this workflow.
+
 **Current priority — 31 December 2026:** Team app/backend delivery first.
 Follow the [Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md); Team RC/GA precede deferred
 Solo release work. Preserve shared correctness and Solo's independent/offline,

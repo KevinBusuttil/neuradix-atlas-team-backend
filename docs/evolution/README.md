@@ -1,5 +1,10 @@
 # Atlas evolution — Team backend responsibilities
 
+Current execution uses two Team milestones, M3 RC and M4 1.0. Begin M3 with
+a short baseline refresh and continue eligible implementation. Follow
+[manual milestone CI](../CI_POLICY.md); P0–P7 remain engineering work packages,
+not additional hosted validation rounds or release milestones.
+
 **Current priority — 31 December 2026:** Team app/backend delivery first.
 Follow the [Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md); Team RC/GA precede deferred
 Solo release work. Preserve shared correctness and Solo's independent/offline,

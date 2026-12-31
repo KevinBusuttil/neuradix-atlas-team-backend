@@ -3,7 +3,9 @@
 Companion to [DEPLOYMENT_DIGITALOCEAN.md](DEPLOYMENT_DIGITALOCEAN.md) (first
 install). This is the runbook for keeping a Team deployment recoverable and
 observable. Every procedure here is scripted, and the recovery path is
-exercised by CI on every change (`restore-drill` job in `.github/workflows/ci.yml`).
+exercised by the manual milestone CI checkpoint (`restore-drill` job in
+`.github/workflows/ci.yml`), with relevant local checks after recovery changes.
+See [CI policy](CI_POLICY.md). Production restore and monitoring obligations remain unchanged.
 
 ## What has to be protected
 
@@ -21,7 +23,7 @@ Targets for the single-server deployment:
 |---|---|---|
 | RPO (data loss on total host loss) | ≤ 24 h, ≤ 1 h once WAL archiving is added | nightly encrypted off-site dump |
 | RTO (time to restored service) | ≤ 4 h | new droplet + `restore_drill.sh`-proven restore |
-| Restore proven | every change (CI) + monthly on the production backup | `scripts/restore_drill.sh` |
+| Restore proven | milestone candidate CI + relevant local recovery checks + monthly on the production backup | `scripts/restore_drill.sh` |
 
 A 24 h RPO means a day of postings could be lost on a total host loss. Client
 devices still hold their local copy, but official postings are server-authored,
