@@ -18,3 +18,17 @@ integrity, retries, financial history, compatibility and recovery. No production
 deployment follows automatically from a development milestone. Keep Solo's
 standalone/offline contract and port existing common Flutter contract fixes to
 its companion repository without starting Solo's deferred release programme.
+
+Read `docs/evolution/SPECIFICATION_IMPLEMENTATION.md` and its linked canonical
+specification before selecting implementation scope. Common trading/stock/finance
+comes first, then reusable delivery reconciliation/collections, returns/deposits
+and rebates. Select ordinary optional modules explicitly; country implementations
+and unrelated specialist AX paths remain deferred. Do not implement every enum.
+Track command/profile/fixture/revision evidence in the existing Team baseline;
+static source inspection is not proof of configured AX equivalence.
+
+Use generic business names in code, schemas, API routes, flags, tests and labels.
+Keep reference-customer identities, account mappings, dates and source symbols in
+private deployment/adapter configuration. The first live customer uses the same
+commercial Team build; qualify two distinct synthetic profiles and a fresh book.
+Product release and customer data/cutover acceptance remain separate.

@@ -1,0 +1,90 @@
+# Atlas Team backend — specification implementation
+
+31 December 2026 · Target mapping; no new runtime implementation or acceptance claimed.
+
+The canonical [functional/technical specification v1.1](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+and [register index](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
+are maintained in Team and mirrored in Solo. Use the same requirements; do not
+create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
+owns sequencing and the single candidate scope/evidence record.
+
+## Two milestones
+
+| Milestone | Backend work | Exit evidence |
+| --- | --- | --- |
+| M3 — Team RC | Refresh current capability and exact app/backend pin; qualify common trading/finance/stock commands, costs and reports; implement distribution return/deposit/collection orchestration and selected rebates; qualify explicitly selected ordinary modules and reusable adoption/recovery | Approved configuration/source fixtures and exact GL/subledger results; actual command/report/permission evidence; PostgreSQL and MemStore as applicable; current Team integration, retry/concurrency/restore and selected device/native gates |
+| M4 — Team 1.0 | Resolve pilot findings, migrate/reconcile the first deployment, verify operational monitoring/restore/upgrade and close the commercial release pair | Accepted real multi-user/period-end evidence for enabled workflows, recoverability/support readiness, separate product release and customer data/cutover acceptance |
+
+No additional baseline, module or customer milestones are introduced. Solo-only
+features, embedded-host adoption and release work wait. Preserve existing Solo
+offline contracts and paired common Flutter fixes. A complete Rust rewrite is
+not a prerequisite for improving a stable Team flow.
+
+## Work mapping inside M3
+
+| Priority | Server responsibility | Specification references |
+| --- | --- | --- |
+| Common authority and trading | Company/member/device scope, actual server routing for forms and automation, versioned commands/profiles, decimal amounts, journals, tax, invoice/receipt/delivery, cash/bank, advances, settlement, FX and period controls | BP01/BP02/BP04; F01–F11; G01–G08/G14; A01–A10/A27–A35/A38 |
+| Stock and accountant evidence | Stable source lines, goods/billing/payment allocations, original cost plus dated value adjustments, close replay safety, atomic stock/GL links, exact before/after/as-of reports and contribution | BP03; F13–F15/F23; G09/G10; A11–A20/A31; existing ACC/N/C fixtures |
+| Distribution | Typed orchestration of returns, undelivered goods, disposition, container movements and refundable charges, driver tenders, clearing and credit settlement; every child operation retains identity and progress | BP05/BP06/BP08; F09/F14/F28; G22; J12/A41 plus ordinary return/payment cases |
+| Rebates | Versioned agreements, eligibility/exclusions, source-sale entitlement, calculation/approval, accrual/credit and selected payable/payment routes, correction and replay protection | BP07; F23/F28; G18; J13/A26/A42 |
+| Optional common modules | Explicitly selected production/repacking, standard assets, POS/loyalty/payment import, basic projects/budgets, subcontracting and quality/service; automation must use official server commands | BP09/BP10; F12/F16–F22/F24; A21–A25/A28/A30 |
+| Adoption and operations throughout | Resumable source-neutral opening/history import, continuity of pending work, reporting projections, schema upgrades, backups/restores and measured bulk performance | F25/F26; J11; A36–A40/A43 |
+
+Country implementations, unrelated specialist AX handlers and bespoke facility
+or insurance-document programmes remain deferred. Generic landed costs and
+configurable tax remain common capabilities. The full AX enum inventory is not
+a handler checklist; active common profiles require complete fixtures for their
+effects, reversals and settlements. An unknown live event fails before posting.
+
+Use the [AX settings and actual-usage extraction guide](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/AX2012_DATA_COLLECTION.md)
+to obtain configuration/usage evidence before choosing exact posting modes. Real
+extracts stay private; only generic requirements and synthetic fixtures enter
+the product repositories. This is M3 qualification work, not a new milestone.
+
+## Technical obligations
+
+- Official effects remain under one server authority. Revalidate session,
+  company, role, period, source revision and configuration at the transactional
+  commit boundary. Keep the existing explicitly bounded offline POS exception.
+- Extend compatible existing storage and commands. The specification's logical
+  entities are responsibilities, not instructions to duplicate every table.
+  Preserve old identifiers and histories through versioned migrations.
+- Enforce exact decimal and allocation contracts, immutable original facts,
+  company-scoped links and replay-safe operation identity. Stock, value, GL and
+  party/tax effects of each posting batch commit atomically.
+- Large delivery or rebate workflows may coordinate smaller atomic business
+  commands with durable child status and retry. Never mark the parent complete
+  while required children or differences remain unresolved. Never bypass
+  ordinary financial validation with a second generic balancing journal.
+- Cost closing posts only unallocated deltas, including when on-hand is zero.
+  Link each adjustment to original movements, cost sources and exact GL amounts;
+  preserve original/as-of/latest report bases and period/reversal policy.
+- Reports, exports and recovery preserve the same tenant/role scope and financial
+  meaning as commands. Do not use asynchronously stale projections to authorise
+  a financial posting or settlement.
+- Keep one candidate evidence record linking F/G/BP/A and existing fixture IDs
+  to commands, schema/report files, policy/fixture versions, expected/actual
+  outcomes and exact revisions. Source inspection is not numerical AX parity.
+
+## Product and deployment boundary
+
+Use generic domain names for code, schema/API identifiers, flags, tests, UI and
+GitHub labels. Reference-customer names/abbreviations do not belong in product
+identifiers or synthetic data. Private adapters may map original source symbols
+without exporting them as Atlas types. The first live customer uses the same
+commercial build as later customers; company identity, accounts, dimensions,
+posting profiles, source mappings, dates, credentials and live acceptance stay
+in separately controlled deployment records. Prove two independent synthetic
+profiles with different mappings and a fresh book (A43). No production deployment
+follows automatically from this specification or M3.
+
+## Minimal CI
+
+Follow [the current policy](../CI_POLICY.md): relevant local checks during
+implementation and one planned coordinated manual hosted round at each milestone
+candidate. Extra runs require a changed candidate, failure or evidence unavailable
+locally. Retain both-store, authority, protocol and backup/restore gates where
+applicable; do not add push/PR/scheduled triggers or duplicate unit suites.
+Documentation publication needs link/structure checks only. Workflow files and
+runtime dependency pins are unchanged by this specification update.

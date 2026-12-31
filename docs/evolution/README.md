@@ -11,14 +11,16 @@ Solo release work. Preserve shared correctness and Solo's independent/offline,
 non-finance-user requirements. This priority change does not complete any
 release or device/pilot gate.
 
-The canonical documents now live in the integrated Atlas Solo application, with an identical versioned copy in Atlas Team:
+The canonical product documents now live in the integrated Atlas Team application, with identical versioned copies in Atlas Solo:
 
-- [Architecture revision 0.9](https://github.com/KevinBusuttil/neuradix.atlas.solo.flutter/blob/main/docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md)
-- [Implementation plan revision 1.7 — M0 and P0–P7](https://github.com/KevinBusuttil/neuradix.atlas.solo.flutter/blob/main/docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md)
-- [Retained accounting baseline and ACC cases](https://github.com/KevinBusuttil/neuradix.atlas.solo.flutter/blob/main/docs/evolution/ACCOUNTING_BASELINE_CASES.md)
-- [Claude Code Phase 0 prompt](https://github.com/KevinBusuttil/neuradix.atlas.solo.flutter/blob/main/docs/evolution/CLAUDE_CODE_PHASE_0.md)
+- [Specification v1.1 and registers](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
+- [Backend specification implementation](SPECIFICATION_IMPLEMENTATION.md)
+- [Architecture revision 0.10](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md)
+- [Implementation plan revision 1.8 — M0 and P0–P7](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md)
+- [Retained accounting baseline and ACC cases](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/ACCOUNTING_BASELINE_CASES.md)
+- [Claude Code Phase 0 prompt](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/CLAUDE_CODE_PHASE_0.md)
 
-Maintain the shared documents in Solo and port them to Team; do not introduce independent copies here. Evolution P0–P7 are distinct from the older Phase 2 coordination/Phase 3 posting labels in the backend README. Existing commercial release gates still apply.
+Maintain the shared product documents in Team and mirror them to Solo; do not introduce independent copies here. The backend implementation map assigns responsibilities without duplicating the feature contract. Evolution P0–P7 are distinct from the older Phase 2 coordination/Phase 3 posting labels in the backend README. Existing commercial release gates still apply.
 
 ## Revised application ownership — 31 December 2026
 
@@ -27,7 +29,7 @@ former Core engine/UI and Hub application source:
 
 - [Atlas Solo](https://github.com/KevinBusuttil/neuradix.atlas.solo.flutter): independent local/offline app for owners without finance training.
 - [Atlas Team](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter): distinct business, accountant and CFO interfaces with the existing server authority.
-- [Consolidation evidence](https://github.com/KevinBusuttil/neuradix.atlas.solo.flutter/blob/main/docs/evolution/CONSOLIDATION_STATUS.md): exact source revisions, implementation and validation limits.
+- [Consolidation evidence](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/CONSOLIDATION_STATUS.md): exact source revisions, implementation and validation limits.
 
 Solo must be operable without a finance person, including setup, corrections and
 preparing reports for an external accountant. Team's fuller financial language
@@ -46,7 +48,7 @@ Use disposable local databases and existing fixtures to establish the baseline w
 
 Capture physical/financial cost bases, individual dated adjustments, partial-quantity attribution and original/as-of/latest results. Detail visibility must not change stored facts or server permissions; the equivalent Solo history and reports must work locally without this service.
 
-Include R01–R15, M01–M06 and C01–C10 with N1–N5 from plan revision 1.7. Capture signed order-line identity, separate goods-return/invoice-credit/payment allocations, source cost versus credit value, cumulative limits and concurrent combined/separate operations. Mixed positive/negative sales orders retain gross movements even when a header nets to zero; expected returns do not create stock.
+Include R01–R15, M01–M06 and C01–C10 with N1–N5 from plan revision 1.8. Capture signed order-line identity, separate goods-return/invoice-credit/payment allocations, source cost versus credit value, cumulative limits and concurrent combined/separate operations. Mixed positive/negative sales orders retain gross movements even when a header nets to zero; expected returns do not create stock.
 
 For closing, map append-only value effects to original movements and cost sources, exact GL entries and amount allocations, and run/batch/checkpoint identities. N5's +€40 receipt adjustment and -€20 issue adjustment must form one authoritative posting batch; 12 units/€116 becomes 12 units/€136 without rewriting originals or booking freight payable twice. Capture source-version checks, already-allocated cost detection, fresh-run retry safety, zero-on-hand cases, historical report bases and dependency-aware reversals. New P2.6/P3.7/P4.8/P6.6 work implements storage, posting, reporting and recovery; P0 records evidence and gaps only.
 

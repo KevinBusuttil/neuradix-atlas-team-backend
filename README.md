@@ -18,6 +18,12 @@ release or device/pilot gate.
 > for independent operation by owners without finance knowledge.
 > The Rust backend continues to serve Team; Solo remains local/offline.
 
+The [specification implementation map](docs/evolution/SPECIFICATION_IMPLEMENTATION.md)
+links the shared functional/technical specification and common-business priorities
+to server commands, stock/GL history, distribution workflows, rebates, migration
+and acceptance. These are targets, not new implementation claims. Product code
+and labels remain customer-neutral; first-live deployment configuration is separate.
+
 The [backend evolution guide](docs/evolution/README.md) links the canonical Atlas architecture, P0–P7 plan and Claude Code Phase 0 prompt. It defines this repository's role in preserving existing posting behaviour while developing a reusable Rust business core. Solo remains standalone and fully usable offline; it must not become dependent on this server. The historical implementation phases below are distinct from the new evolution phases.
 
 The Neuradix Atlas Team backend: the always-on counterpart to the local-first
