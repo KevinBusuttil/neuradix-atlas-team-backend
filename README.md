@@ -1,5 +1,13 @@
 # Atlas Team Rust Backend
 
+> **Architecture update — 31 December 2026:** Core and Hub source are integrated
+> into [Atlas Solo](https://github.com/KevinBusuttil/neuradix.atlas.solo.flutter)
+> and [Atlas Team](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter),
+> each a complete Flutter application with a distinct interface. The revised
+> [architecture and plan](docs/evolution/README.md) include Solo's firm requirement
+> for independent operation by owners without finance knowledge.
+> The Rust backend continues to serve Team; Solo remains local/offline.
+
 The [backend evolution guide](docs/evolution/README.md) links the canonical Atlas architecture, P0–P7 plan and Claude Code Phase 0 prompt. It defines this repository's role in preserving existing posting behaviour while developing a reusable Rust business core. Solo remains standalone and fully usable offline; it must not become dependent on this server. The historical implementation phases below are distinct from the new evolution phases.
 
 The Neuradix Atlas Team backend: the always-on counterpart to the local-first
@@ -11,7 +19,7 @@ contract expects, content-addressed **blob** storage for attachment bytes, raw
 gap-free numbering, perpetual-inventory stock + COGS GL posting, reversals,
 settlements and server-side immutability (see the Phase 3 section below).
 
-Design references (in the `mercantis.hub.flutter` repo):
+Design references (preserved in both new Flutter app repos; originally in `mercantis.hub.flutter`):
 
 - `docs/ATLAS_SOLO_TEAM_BACKEND_DECISION.md` — why this backend exists, the stack
   (§5), the authority model (§6), the sync model (§7), identity/audit (§8).
