@@ -1,5 +1,11 @@
 # Atlas Team Rust Backend
 
+**Current priority — 31 December 2026:** Team app/backend delivery first.
+Follow the [Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md); Team RC/GA precede deferred
+Solo release work. Preserve shared correctness and Solo's independent/offline,
+non-finance-user requirements. This priority change does not complete any
+release or device/pilot gate.
+
 > **Architecture update — 31 December 2026:** Core and Hub source are integrated
 > into [Atlas Solo](https://github.com/KevinBusuttil/neuradix.atlas.solo.flutter)
 > and [Atlas Team](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter),
