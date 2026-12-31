@@ -2,8 +2,9 @@
 
 The canonical documents live in Atlas Hub:
 
-- [Architecture revision 0.4](https://github.com/KevinBusuttil/mercantis.hub.flutter/blob/main/docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md)
-- [P0–P7 implementation plan](https://github.com/KevinBusuttil/mercantis.hub.flutter/blob/main/docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md)
+- [Architecture revision 0.6](https://github.com/KevinBusuttil/mercantis.hub.flutter/blob/main/docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md)
+- [Implementation plan revision 1.4 — P0–P7](https://github.com/KevinBusuttil/mercantis.hub.flutter/blob/main/docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md)
+- [Retained accounting baseline and ACC cases](https://github.com/KevinBusuttil/mercantis.hub.flutter/blob/main/docs/evolution/ACCOUNTING_BASELINE_CASES.md)
 - [Claude Code Phase 0 prompt](https://github.com/KevinBusuttil/mercantis.hub.flutter/blob/main/docs/evolution/CLAUDE_CODE_PHASE_0.md)
 
 Maintain those documents in Hub; do not introduce independent copies here. Evolution P0–P7 are distinct from the older Phase 2 coordination/Phase 3 posting labels in the backend README. Existing commercial release gates still apply.
@@ -12,15 +13,22 @@ Maintain those documents in Hub; do not introduce independent copies here. Evolu
 
 Inventory official commands, role/company checks, PostgreSQL migrations, posting/numbering/idempotency boundaries, GL/stock/party/tax/settlement records, current valuation and rounding, sync protocols, external-adapter boundaries, backup/restore and existing automated evidence. Record exact API/schema/protocol versions and the backend revision pinned by Hub.
 
-Include the plan's ACC-01–ACC-09 cases: physical/financial allocation and partial interim clearing, later cost settlement, distinct count/cost/write-down commands, CFO reconciliation and constrained historical imports preserving original postings. Record supported baseline results and future gaps separately; do not implement these new rules or an import engine during P0. Core Solo calculation/reporting capability must remain independent of this server.
+Include the retained accounting baseline's ACC-01–ACC-09 cases: physical/financial allocation and partial interim clearing, later cost settlement, distinct count/cost/write-down commands, CFO reconciliation and constrained historical imports preserving original postings. Record supported baseline results and future gaps separately; do not implement these new rules or an import engine during P0. Core Solo calculation/reporting capability must remain independent of this server.
 
 Use disposable local databases and existing fixtures to establish the baseline where tools permit. Record which results come from MemStore, PostgreSQL, static inspection, historical CI or current execution. Contribute exact references to Hub's `docs/evolution/phase-0/` catalogue. Do not treat successful code compilation as pilot acceptance.
 
 Capture physical/financial cost bases, individual dated adjustments, partial-quantity attribution and original/as-of/latest results. Detail visibility must not change stored facts or server permissions; the equivalent Solo history and reports must work locally without this service.
 
+Include R01–R15, M01–M06 and C01–C10 with N1–N5 from plan revision 1.4. Capture signed order-line identity, separate goods-return/invoice-credit/payment allocations, source cost versus credit value, cumulative limits and concurrent combined/separate operations. Mixed positive/negative sales orders retain gross movements even when a header nets to zero; expected returns do not create stock.
+
+For closing, map append-only value effects to original movements and cost sources, exact GL entries and amount allocations, and run/batch/checkpoint identities. N5's +€40 receipt adjustment and -€20 issue adjustment must form one authoritative posting batch; 12 units/€116 becomes 12 units/€136 without rewriting originals or booking freight payable twice. Capture source-version checks, already-allocated cost detection, fresh-run retry safety, zero-on-hand cases, historical report bases and dependency-aware reversals. New P2.6/P3.7/P4.8/P6.6 work implements storage, posting, reporting and recovery; P0 records evidence and gaps only.
+
+P0.4–P0.6 also define the source-neutral adoption contract, product/capability/adapter/extension boundary and accounting vocabulary. Use independent synthetic profiles. Keep customer mappings, dates and operational migration plans separately controlled, while preserving Team authority and equivalent local Solo domain rules.
+
 ## Requirements throughout the evolution
 
 - Preserve current Team posting authority, transaction atomicity, retries, period controls and the defined offline POS confirmation exception.
+- Use familiar receipt/delivery, invoice/credit, payment and cost-adjustment language. Internal stage flags must not become extra choices in ordinary user workflows.
 - Preserve supported valuation methods, currencies, units and document lifecycle behaviour. Mark existing unrouted/unfinished flows accurately.
 - Keep Solo independent of this service. A future reusable Rust domain library must be embeddable locally; it must not bring mandatory HTTP or PostgreSQL dependencies into Solo.
 - Strengthen typed amounts and source-line/cost relationships in later phases with explicit migrations. P0 only captures current behaviour and constraints.
