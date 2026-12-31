@@ -18,6 +18,13 @@ is the shared interaction contract. Draft/offline UI state cannot claim server
 posting success. Optional modules remain selected and qualified; dedicated Solo
 interface work remains later. No screen milestone or automatic CI is added.
 
+The [required visual design direction](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/VISUAL_DESIGN_SYSTEM.md)
+is a modern Revolut Business-inspired Atlas interface with light/dark themes.
+Theme and layout are presentation concerns: retain exact amounts, date basis,
+source relationships, role permissions and authoritative operation outcomes in
+both themes. Frontend visual acceptance is recorded within the existing M3/M4
+candidate; no backend posting or CI change follows from this design revision.
+
 ## Two milestones
 
 | Milestone | Backend work | Exit evidence |

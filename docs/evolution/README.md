@@ -15,6 +15,7 @@ The canonical product documents now live in the integrated Atlas Team applicatio
 
 - [Specification v1.3 and registers](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 - [User functional specification and proposed screens](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/USER_FUNCTIONAL_SPECIFICATION.md)
+- [Required modern Atlas visual direction](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/VISUAL_DESIGN_SYSTEM.md)
 - [Backend specification implementation](SPECIFICATION_IMPLEMENTATION.md)
 - [Architecture revision 0.10](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/BTL_Rust_ERP_Architecture_v0_1.md)
 - [Implementation plan revision 1.8 — M0 and P0–P7](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/Neuradix_Atlas_Evolution_Implementation_Plan.md)
