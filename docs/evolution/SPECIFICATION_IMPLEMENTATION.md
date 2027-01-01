@@ -4,7 +4,7 @@
 
 1 January 2027 · Target mapping. no new runtime implementation or acceptance claimed.
 
-The canonical [functional/technical specification v1.4](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The canonical [functional/technical specification v1.5](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [register index](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 are maintained in Team and mirrored in Solo. Use the same requirements; do not
 create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
@@ -40,6 +40,22 @@ Use the [worked cases](https://github.com/KevinBusuttil/neuradix.atlas.team.flut
 | M3-T31–T36 and M4 | Prove Q16–Q18 for each supported take-on and integration route, timed loss/restore, offline till in the declared environment, real month-end and changed-candidate retests. Keep jobs local until coordinated manual rounds. |
 
 Do not change protocol numbers, backend pins, stored data or posting behaviour as a consequence of this documentation revision. Preserve older readers where supported and gate new commands by negotiated capability.
+
+## Specification 1.5 · Desktop data services
+
+Use the [Flutter desktop contract](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#desktop-technical) and [DT01–DT14](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/DESKTOP_WORKFLOWS.md). These are pending requirements under existing Team tasks. The native Flutter client continues to use the Rust posting authority. No browser client, new service, migration, API version change or extra CI job follows from these documents.
+
+| Existing task | Server acceptance |
+| --- | --- |
+| M3-T07/T23/T24 | Derive the effective tenant, business, ledger book, record, field and export scope from authenticated access. Protect sync and cached results as well as direct and related effects. Reauthorise every page, aggregate, saved filter, source view and full output. Compare a restricted operator with finance after revocation. |
+| M3-T09/T16/T29 | Verify the linked order and availability inquiry under DT09. Distinguish warehouse and allowed multi-site scope, existing allocations, permitted cached values, incoming supply and fresh server checks. Revalidate on official commands. A draft or selected line cannot reserve goods. |
+| M3-T17/T22/T23 | Key every allocation by immutable source document, line, movement and voucher identity. Q03 distinguishes direct from related entries. Q06 returns both zero-quantity rows together with the committed before, change and after amounts. |
+| M3-T24/T28/T29 | Filter, sort, group and aggregate at database level. Use indexed stable cursor paging with an immutable tie-breaker, an authorised scope-bound checkpoint and expiry handling. Preserve exact decimal strings, currency, dates, selection versus full totals and output equivalence. No first-page filtering. |
+| M3-T06/T28 | Recheck draft inputs and beneficiary, approval and operation scope at the authority boundary. Concurrent windows must not duplicate a command or silently overwrite a changed version. A preview, selection, print or paste cannot post. Verify lost replies and replay with changed intent. |
+| M3-T34/T35/T36 | Measure a 100,000-entry ledger, a late match beyond the first 200, repeated keys across pages, simultaneous inserts and a 500-line edit against agreed budgets. Prove bounded rows, p95, memory, no skipped/duplicated results and identical full filtered totals on the pinned pair. |
+| M4-T06/T07/T08/T09/T11 | Repeat affected permissions, recovery, upgrade, export and month-end reconciliation on the signed release. Keep real user and device evidence in the shared register. |
+
+The server already has internal voucher lookups. A company-wide mutation feed or client-only field hiding cannot satisfy these read requirements. Preserve history checkpoints, restore and disconnected till reconciliation when narrowing what a device may retain.
 
 ## Two milestones
 
