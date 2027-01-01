@@ -2,9 +2,9 @@
 
 **Current M3/M4 execution status:** the [canonical task register and evidence ledger](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) contains all 47 app/backend work packages. Use [M3 coordination](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/1) and [M4 coordination](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/2); backend-owned tasks live in the Team repository to avoid duplicate backlogs. M3: 3 completed, 28 partial, 5 outstanding. M4: 0 completed, 7 partial, 4 outstanding. Neither milestone is complete. Update evidence with exact server/client/pin revisions; historical container checks are not current pilot acceptance. CI remains manual-only.
 
-1 January 2027 · Target mapping. no new runtime implementation or acceptance claimed.
+1 January 2027 · Target mapping. No new runtime implementation or acceptance claimed.
 
-The canonical [functional/technical specification v1.5](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The canonical [functional/technical specification v1.6](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [register index](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 are maintained in Team and mirrored in Solo. Use the same requirements; do not
 create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
@@ -57,11 +57,26 @@ Use the [Flutter desktop contract](https://github.com/KevinBusuttil/neuradix.atl
 
 The server already has internal voucher lookups. A company-wide mutation feed or client-only field hiding cannot satisfy these read requirements. Preserve history checkpoints, restore and disconnected till reconciliation when narrowing what a device may retain.
 
+## Specification 1.6 · Transport Process and Routes
+
+Use the [Insight operating model](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/TRANSPORT_PROCESS_AND_ROUTES.md) and [Q13](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/WORKED_ACCEPTANCE_CASES.md#q13) in [M3-T25](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/27). Native Flutter uses the existing Rust/PostgreSQL authority. A Transport Route owns one run. Exclude an AX warehouse load or work hierarchy, parallel posting engine and external ERP runtime dependency. Preserve route-free sales, existing stock and accounting controls, offline POS and the current client pin. These are pending requirements.
+
+| Ownership | Required server work and verification |
+| --- | --- |
+| M3-T06/T07/T09/T16/T25 | Version plans, runs, bookings, stops, exact order-line shares, releases, scans and amendments. Compute permissions and available demand under lock. Prevent overlapping resources and concurrent double allocation. Revalidate optional proposals on apply. Require an assigned crew and role-specific readiness at the applicable step. |
+| M3-T10/T16/T17/T25 | Bind pick and load evidence to vehicle, route, stock units, tracking and source row. Enforce incremental release, supervisor short approval, verified documents and departure. Return durable child outcomes and source links. Keep one economic issue across note and invoice. |
+| M3-T06/T07/T25 | Authorise every mobile read and command. Bind event identity to intent. Accept exact retries once, reject changed input, isolate stale or reassigned events for review and keep unresolved work visible. A last stop cannot close a route. |
+| M3-T12/T13/T23–T26 | Link each verified return, credit, container, capture, cashier and allocation to one source share. Keep capture, clearing, handover and bank effects separate. Lock the included captures. Transfer the recorded clearing total once. Track counted variances separately and block any unexplained clearing mismatch. Reconcile REP18/19 to valid transactions. |
+| M3-T25/T33/T35/T36 | Recheck Documents, Goods, Money and Technical under a lock on the returned route. Seal immutable Feedback, including approved exception scope and role audit. Never infer closure on upgrade. Test two users and devices, stale operations, late adjustments, status lookup after lost replies and restore. |
+| M4-T05–T11 | Replay the signed pair through recovery, denied access, pilot, month-end, corrections, upgrade and final sign-off. Verify no second financial or physical effect. Retain the four-week pilot, P1–P10 and manual milestone-only CI. |
+
+Use [the authoritative command contract](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/TRANSPORT_PROCESS_AND_ROUTES.md#authority) for resource order, operation identity and versioned results. Evolve protocol and persistence only with compatibility and migration evidence. History, import and report readers must never reconstruct official postings from driver status labels.
+
 ## Two milestones
 
 | Milestone | Backend work | Exit evidence |
 | --- | --- | --- |
-| M3 — Team RC | Refresh current capability and exact app/backend pin; qualify common trading/finance/stock commands, costs and reports; implement distribution return/deposit/collection orchestration and selected rebates; qualify explicitly selected ordinary modules and reusable adoption/recovery | Approved configuration/source fixtures and exact GL/subledger results; actual command/report/permission evidence; PostgreSQL and MemStore as applicable; current Team integration, retry/concurrency/restore and selected device/native gates |
+| M3 — Team RC | Refresh current capability and exact app/backend pin; qualify common trading/finance/stock commands, costs and reports; implement Transport Route, Route Feedback, returns, deposits and collections and selected rebates; qualify explicitly selected ordinary modules and reusable adoption/recovery | Approved configuration/source fixtures and exact GL/subledger results; actual command/report/permission evidence; PostgreSQL and MemStore as applicable; current Team integration, retry/concurrency/restore and selected device/native gates |
 | M4 — Team 1.0 | Resolve pilot findings, migrate/reconcile the first deployment, verify operational monitoring/restore/upgrade and close the commercial release pair | Accepted real multi-user/period-end evidence for enabled workflows, recoverability/support readiness, separate product release and customer data/cutover acceptance |
 
 No additional baseline, module or customer milestones are introduced. Solo-only
@@ -75,7 +90,7 @@ not a prerequisite for improving a stable Team flow.
 | --- | --- | --- |
 | Common authority and trading | Company/member/device scope, actual server routing for forms and automation, versioned commands/profiles, decimal amounts, journals, tax, invoice/receipt/delivery, cash/bank, advances, settlement, FX and period controls | BP01/BP02/BP04; F01–F11; G01–G08/G14; A01–A10/A27–A35/A38 |
 | Stock and accountant evidence | Stable source lines, goods/billing/payment allocations, original cost plus dated value adjustments, close replay safety, atomic stock/GL links, exact before/after/as-of reports and contribution | BP03; F13–F15/F23; G09/G10; A11–A20/A31; existing ACC/N/C fixtures |
-| Distribution | Typed orchestration of returns, undelivered goods, disposition, container movements and refundable charges, driver tenders, clearing and credit settlement; every child operation retains identity and progress | BP05/BP06/BP08; F09/F14/F28; G22; J12/A41 plus ordinary return/payment cases |
+| Distribution | Transport Plan, Route, Stop, Load Line and Feedback. Typed release, warehouse, dispatch, capture, returns, containers, clearing, credits, custody and closure commands with exact source links and recoverable child operations | BP05/BP06/BP08 · F05/F09/F14/F28 · J12/A41 · Q13 |
 | Rebates | Versioned agreements, eligibility/exclusions, source-sale entitlement, calculation/approval, accrual/credit and selected payable/payment routes, correction and replay protection | BP07; F23/F28; G18; J13/A26/A42 |
 | Optional common modules | Explicitly selected production/repacking, standard assets, POS/loyalty/payment import, basic projects/budgets, subcontracting and quality/service; automation must use official server commands | BP09/BP10; F12/F16–F22/F24; A21–A25/A28/A30 |
 | Adoption and operations throughout | Resumable source-neutral opening/history import, continuity of pending work, reporting projections, schema upgrades, backups/restores and measured bulk performance | F25/F26; J11; A36–A40/A43 |
