@@ -13,7 +13,7 @@ release or device/pilot gate.
 
 The canonical product documents now live in the integrated Atlas Team application, with identical versioned copies in Atlas Solo:
 
-- [Specification v1.11 and registers](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
+- [Specification v1.12 and registers](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 - [User functional specification and proposed screens](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/USER_FUNCTIONAL_SPECIFICATION.md)
 - [Required modern Atlas visual direction](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/VISUAL_DESIGN_SYSTEM.md)
 - [Mandatory M3 finance and M4 reconciliation](SPECIFICATION_IMPLEMENTATION.md#finance-authority)
@@ -59,6 +59,8 @@ Capture physical/financial cost bases, individual dated adjustments, partial-qua
 Include R01–R15, M01–M06 and C01–C10 with N1–N5 from plan revision 1.8. Capture signed order-line identity, separate goods-return/invoice-credit/payment allocations, source cost versus credit value, cumulative limits and concurrent combined/separate operations. Mixed positive/negative sales orders retain gross movements even when a header nets to zero; expected returns do not create stock.
 
 For closing, map append-only value effects to original movements and cost sources, exact GL entries and amount allocations, and run/batch/checkpoint identities. N5's +€40 receipt adjustment and -€20 issue adjustment must form one authoritative posting batch; 12 units/€116 becomes 12 units/€136 without rewriting originals or booking freight payable twice. Capture source-version checks, already-allocated cost detection, fresh-run retry safety, zero-on-hand cases, historical report bases and dependency-aware reversals. New P2.6/P3.7/P4.8/P6.6 work implements storage, posting, reporting and recovery; P0 records evidence and gaps only.
+
+**Atlas Studio is mandatory for M3.** Implement the [server controls](SPECIFICATION_IMPLEMENTATION.md#studio-host) for the existing native workspace and validate the [Studio checks](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/ATLAS_STUDIO.md#acceptance) within the existing Team tasks.
 
 **Team M3 requires the [Rust extension host](SPECIFICATION_IMPLEMENTATION.md#extension-host) and [native Flutter application contract](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/EXTENSION_FRAMEWORK.md).** Use the Team issues for implementation and verification. M4 confirms the signed release in operation.
 

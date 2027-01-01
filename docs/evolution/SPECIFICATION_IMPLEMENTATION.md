@@ -6,7 +6,7 @@
 
 1 January 2027 · Target mapping. No new runtime implementation or acceptance claimed.
 
-The canonical [functional/technical specification v1.11](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The canonical [functional/technical specification v1.12](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [register index](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 are maintained in Team and mirrored in Solo. Use the same requirements; do not
 create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
@@ -212,6 +212,17 @@ Follow [the contract](https://github.com/KevinBusuttil/neuradix.atlas.team.flutt
 **Independent expected values.** SW38 moves 12 units from €116 to €136 without changing quantity. Replaying a charge under a different run ID adds zero. SW50 ties 22 units worth €252 to FC31. SW52 leaves 11 worth €146, six free, four held and one in transit. These are separate examples. Run their [local reference scripts](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/stock/README.md) from the Team checkout. They cannot establish server acceptance.
 
 Keep one planned coordinated manual hosted round per milestone. Use existing local Rust, authority, PostgreSQL, protocol and client checks for actual implementation. No automatic CI or new backlog. All application evidence remains pending.
+
+<a id="studio-host"></a>
+
+## Specification 1.12 · Atlas Studio is mandatory for M3
+
+Use the [shared Studio interfaces](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/ATLAS_STUDIO.md#technical), [native workflows](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/USER_FUNCTIONAL_SPECIFICATION.md#studio-workflows) and [Team evidence record](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#studio-evidence). Keep the server authoritative for access, draft versions, publication and domain effects. A Studio preview cannot promote a user or post to a live book.
+
+- A owns the shared schema under M3-T04. Filter object graphs, versions, references, test results and traces by actor, app, company and book. Distinguish design, metadata publication, installation, activation and recovery rights. Deny stale revisions and recheck privileges at commit.
+- D owns native integration and approved local VS Code navigation. The server may return scoped symbols, stable identifiers and diagnostics. Do not supply arbitrary shell commands, credentials or other tenants' paths. Local tooling verifies the approved checkout and revision. Keep test jobs isolated, resource limited and free of production effects.
+- B and C supply stock and trading checks. E persists versioned overlays and migration journals, recovers interrupted changes and restores compatible signed versions. Preserve effects through the existing Rust transaction and audit boundary.
+- M3-T35 requires STU01–STU11. T36 requires STU12, XF12, SW46 and independent approvals. Retain all finance and warehouse gates. Require STU13–STU15 through M4. Keep five streams, local checks and the planned manual candidate rounds. Implementation and acceptance remain pending.
 
 <a id="extension-host"></a>
 
