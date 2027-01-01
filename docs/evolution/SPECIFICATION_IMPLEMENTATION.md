@@ -6,7 +6,7 @@
 
 1 January 2027 · Target mapping. No new runtime implementation or acceptance claimed.
 
-The canonical [functional/technical specification v1.9](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The canonical [functional/technical specification v1.10](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [register index](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 are maintained in Team and mirrored in Solo. Use the same requirements; do not
 create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
@@ -193,6 +193,17 @@ Apply the [follow-up implementation handoff](https://github.com/KevinBusuttil/ne
 - Keep one candidate evidence record linking F/G/BP/A and existing fixture IDs
   to commands, schema/report files, policy/fixture versions, expected/actual
   outcomes and exact revisions. Source inspection is not numerical AX parity.
+
+<a id="extension-host"></a>
+
+## Specification 1.10 · Mandatory Rust extension host for M3
+
+Use the [Team contract](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/EXTENSION_FRAMEWORK.md#rust) and [M3/M4 task evidence](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#extension-evidence). The executable application registry is separate from master-data overrides. Local manifest installation and client interceptors alone cannot satisfy the server contract.
+
+- **A · T04–T08** owns the versioned schema and typed Rust host. Select one constrained execution mechanism. Resolve trusted activation, grants and hook order across every write path, including internal jobs. Enforce timeouts, revision checks, rollback and idempotent retry. Return stable field errors to Flutter. Only host commands may commit stock, fiscal or financial facts.
+- **B and C** provide scoped stock and trade handlers and independent expected results. **D · T28–T29** integrates effective metadata, compatible native components, route and action declarations and the two sample applications. Keep the protocol and pin aligned.
+- **E · T31–T33** owns package registry storage, signatures, dependencies, activation, schema migrations and recovery. Keep extension records and durable event intents atomic with the host. Deliver only after commit. Suppress live side effects for historical loads and restoration.
+- **T35/T36** block M3 until [XF01–XF12](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/EXTENSION_FRAMEWORK.md#acceptance) and financial completeness pass on the paired release. Prove common binaries, two distinct synthetic profiles, a fresh book, unrelated tenant, group and real devices. M4 validates signed operations, pilot, recovery, retests and approval. Evidence remains pending. Keep the same manual CI budget.
 
 ## Product and deployment boundary
 
