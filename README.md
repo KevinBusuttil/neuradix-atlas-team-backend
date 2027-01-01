@@ -1,5 +1,7 @@
 # Atlas Team Rust Backend
 
+**Sales and purchasing completeness is mandatory for Team M3.** See the [server responsibilities](docs/evolution/SPECIFICATION_IMPLEMENTATION.md#trading-host), [60 checks](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/trading/README.md) and [shared evidence](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#trading-evidence). Keep the existing five workstreams, native Flutter and manual validation.
+
 **Current M3/M4 execution status:** the [canonical task register and evidence ledger](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) contains all 47 app/backend work packages. Use [M3 coordination](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/1) and [M4 coordination](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/2); backend-owned tasks live in the Team repository to avoid duplicate backlogs. M3: 3 completed, 28 partial, 5 outstanding. M4: 0 completed, 7 partial, 4 outstanding. Neither milestone is complete. Update evidence with exact server/client/pin revisions; historical container checks are not current pilot acceptance. CI remains manual-only.
 
 **Atlas Studio is mandatory for M3.** See the [backend implementation contract](docs/evolution/SPECIFICATION_IMPLEMENTATION.md#studio-host) for authoring permissions, isolated preview, release controls and M4 requalification. Evidence remains pending.

@@ -2,11 +2,11 @@
 
 **Current M3/M4 execution status:** the [canonical task register and evidence ledger](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) contains all 47 app/backend work packages. Use [M3 coordination](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/1) and [M4 coordination](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/2); backend-owned tasks live in the Team repository to avoid duplicate backlogs. M3: 3 completed, 28 partial, 5 outstanding. M4: 0 completed, 7 partial, 4 outstanding. Neither milestone is complete. Update evidence with exact server/client/pin revisions; historical container checks are not current pilot acceptance. CI remains manual-only.
 
-**Five parallel workstreams.** Use the [Team calendar](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#parallel-workstreams) and existing issue leads for A finance and multi-company, B inventory and costing, C trading and rebates, D Flutter and distribution, and E migration and reconciliation. Agree shared server and schema changes before integration. Target M3 RC by 31 March, a four-week pilot through April month-end and M4 Team 1.0 readiness on **17 May 2027**. Retain the matching Flutter pin, mandatory M3 finance, stock and extension decisions, independent M4 approval and one coordinated manual validation round per candidate under [CI policy](../CI_POLICY.md). Deployment approval stays separate.
+**Five parallel workstreams.** Use the [Team calendar](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#parallel-workstreams) and existing issue leads for A finance and multi-company, B inventory and costing, C trading and rebates, D Flutter and distribution, and E migration and reconciliation. Agree shared server and schema changes before integration. Target M3 RC by 31 March, a four-week pilot through April month-end and M4 Team 1.0 readiness on **17 May 2027**. Retain the matching Flutter pin, mandatory M3 sales, purchasing, finance, stock, Studio and extension decisions, independent M4 approval and one coordinated manual validation round per candidate under [CI policy](../CI_POLICY.md). Deployment approval stays separate.
 
 1 January 2027 · Target mapping. No new runtime implementation or acceptance claimed.
 
-The canonical [functional/technical specification v1.12](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The canonical [functional/technical specification v1.13](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [register index](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 are maintained in Team and mirrored in Solo. Use the same requirements; do not
 create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
@@ -212,6 +212,22 @@ Follow [the contract](https://github.com/KevinBusuttil/neuradix.atlas.team.flutt
 **Independent expected values.** SW38 moves 12 units from €116 to €136 without changing quantity. Replaying a charge under a different run ID adds zero. SW50 ties 22 units worth €252 to FC31. SW52 leaves 11 worth €146, six free, four held and one in transit. These are separate examples. Run their [local reference scripts](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/stock/README.md) from the Team checkout. They cannot establish server acceptance.
 
 Keep one planned coordinated manual hosted round per milestone. Use existing local Rust, authority, PostgreSQL, protocol and client checks for actual implementation. No automatic CI or new backlog. All application evidence remains pending.
+
+<a id="trading-host"></a>
+
+## Specification 1.13 · Mandatory M3 sales and purchasing authority
+
+Follow the [canonical rules](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/CORE_SALES_AND_PURCHASING.md), [typed commands and invariants](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/trading/TRADING_COMMANDS.md) and [Team task assignments](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/trading/TRADING_WORKSTREAMS.csv). These are implementation requirements. Keep the current pin until the pair has been qualified.
+
+| Server responsibility | Required implementation and evidence |
+| --- | --- |
+| Scope and replay | Authenticate actor, tenant, company and book. Recheck grants, current revision, policy, posting period, external supplier document identity and exact decimal input. Persist operation intent and result. Test a retry, changed intent and distinct requests racing for one balance. |
+| Decision and commitments | Version party eligibility, site, price selection, explicit zero, agreement, rebate basis, credit release, award, certificate, confirmation, approval and service period. Serialize aggregate exposure, available promise, award and commitment across channels. Reject stale or excess use. |
+| Posting | Lock stable source line, schedule, receipt, service, return, instalment and layer allocations in canonical order. Derive remaining quantity, amount, discounts, tax and cost from approved facts. Clear original receipt accrual, split price variance by retained and sold portions, and protect the final rounding share. Never infer a unique match from item and average rate. |
+| Atomic outcome | Commit links, claims, residuals, numbered documents, direct vouchers, stock history, open items, audit, replay response and outbox together. On failure roll back the command. Correct by linked compensation. Enforce separate authority per company and recover one-sided intercompany work explicitly. |
+| Access and recovery | Apply identical checks to Flutter, Studio, extensions, imports, generated documents, queued jobs and provider callbacks. Return authorised drill-through, historical cutoff and dated exceptions. Test denied actions without mutation, restore, crash after commit, exact repeat and upgrade with pending work. |
+
+M3-T35 resolves the seven conflicts and all other findings on the actual PostgreSQL path, including [SP56](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/WORKED_ACCEPTANCE_CASES.md#trading-run), FC31 and SW52 on independent books. Require [SP57](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#trading-evidence) on two devices with independent business reviews. M4 keeps SP58–60 with production services, pilot and signed candidate retests. Preserve the existing finance, stock, extension, Studio and manual CI gates. No runtime evidence is credited by this mapping.
 
 <a id="studio-host"></a>
 
