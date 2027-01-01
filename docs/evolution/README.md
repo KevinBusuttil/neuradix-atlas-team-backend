@@ -13,7 +13,7 @@ release or device/pilot gate.
 
 The canonical product documents now live in the integrated Atlas Team application, with identical versioned copies in Atlas Solo:
 
-- [Specification v1.3 and registers](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
+- [Specification v1.4 and registers](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 - [User functional specification and proposed screens](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/USER_FUNCTIONAL_SPECIFICATION.md)
 - [Required modern Atlas visual direction](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/VISUAL_DESIGN_SYSTEM.md)
 - [Backend specification implementation](SPECIFICATION_IMPLEMENTATION.md)

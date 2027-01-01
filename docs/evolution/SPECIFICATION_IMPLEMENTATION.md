@@ -2,9 +2,9 @@
 
 **Current M3/M4 execution status:** the [canonical task register and evidence ledger](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) contains all 47 app/backend work packages. Use [M3 coordination](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/1) and [M4 coordination](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/2); backend-owned tasks live in the Team repository to avoid duplicate backlogs. M3: 3 completed, 28 partial, 5 outstanding. M4: 0 completed, 7 partial, 4 outstanding. Neither milestone is complete. Update evidence with exact server/client/pin revisions; historical container checks are not current pilot acceptance. CI remains manual-only.
 
-31 December 2026 · Target mapping; no new runtime implementation or acceptance claimed.
+1 January 2027 · Target mapping. no new runtime implementation or acceptance claimed.
 
-The canonical [functional/technical specification v1.3](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The canonical [functional/technical specification v1.4](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [register index](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 are maintained in Team and mirrored in Solo. Use the same requirements; do not
 create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
@@ -26,6 +26,20 @@ Theme and layout are presentation concerns: retain exact amounts, date basis,
 source relationships, role permissions and authoritative operation outcomes in
 both themes. Frontend visual acceptance is recorded within the existing M3/M4
 candidate; no backend posting or CI change follows from this design revision.
+
+## Specification 1.4 acceptance boundaries
+
+Use the [worked cases](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/WORKED_ACCEPTANCE_CASES.md) and [command definitions](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#111-command-and-response-contract). The following observations on the reviewed server revision d169089 identify open implementation work. The client pin remains 3cf978c. Verify behaviour against the exact future pair.
+
+| Owning Team work | Server evidence required |
+| --- | --- |
+| M3-T07/T23/T28 | The current role table admits Admin for submit/cancel. Separate administration, lock, reopen and posting grants. Protect direct effects, related documents, attachments, operation lookup and exports on every access. Exercise Q02/Q10 including a denied user and a consolidated voucher. |
+| M3-T06/T08/T14 | The optional key and document-only replay comparison need versioned intent binding. Test €80 → €81 conflict, concurrent keys, unknown outcome and recovery. Reject malformed numeric values before coercion. Replace floating-point authority with exact decimal input, calculation, storage and output. Prove Q07–Q09 including correction side, signs and residuals. |
+| M3-T10–T13/T17/T20–T22 | The reviewed return lookup can choose the first item/warehouse match. Bind to the original line and movement. Clear original allocated accrual separately from bill value. Require Q03–Q06 with interrupted close and undo. |
+| M3-T19/T24–T27 | Require conversion without production, matched source-to-report views, independent route child operations, container custody and correction of accrued entitlement. Exercise Q12–Q15 and replay after recovery. |
+| M3-T31–T36 and M4 | Prove Q16–Q18 for each supported take-on and integration route, timed loss/restore, offline till in the declared environment, real month-end and changed-candidate retests. Keep jobs local until coordinated manual rounds. |
+
+Do not change protocol numbers, backend pins, stored data or posting behaviour as a consequence of this documentation revision. Preserve older readers where supported and gate new commands by negotiated capability.
 
 ## Two milestones
 
