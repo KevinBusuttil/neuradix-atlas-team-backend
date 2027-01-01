@@ -4,7 +4,7 @@
 
 1 January 2027 · Target mapping. No new runtime implementation or acceptance claimed.
 
-The canonical [functional/technical specification v1.7](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The canonical [functional/technical specification v1.8](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [register index](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 are maintained in Team and mirrored in Solo. Use the same requirements; do not
 create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
@@ -57,6 +57,23 @@ Use the [Flutter desktop contract](https://github.com/KevinBusuttil/neuradix.atl
 
 The server already has internal voucher lookups. A company-wide mutation feed or client-only field hiding cannot satisfy these read requirements. Preserve history checkpoints, restore and disconnected till reconciliation when narrowing what a device may retain.
 
+## Specification 1.8 · Multi-company core
+
+[Server contract](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/MULTI_COMPANY.md#authority) · [Examples](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/MULTI_COMPANY.md#examples) · [Ownership and evidence](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#company-evidence)
+
+The existing company boundary is the starting point. Implement J14 and REP29 as mandatory Team capabilities for the same native Flutter and Rust/PostgreSQL release. Keep a single-company installation simple. Use only configuration for identities, group size, currencies, partner roles, trade rules, local policies and data sources.
+
+| Task owners | Server outcome and required checks |
+| --- | --- |
+| M3-T04–T08 | Separate tenant, dated reporting membership, legal company and book. Resolve one sign-in to independently validated assignments. Enforce scoped keys, device identity, local and group grants and revocation per request. Publish versioned master identities and company extensions with override precedence, effective dates and conflict checks. |
+| M3-T09–T15 | Create counterpart orders in either direction and coordinate independent seller and buyer effects. Atomically record each local result and outbound event, deduplicate inbound effects by operation, revision and source share. Recover a lost reply, blocked counterpart or partial reversal without double posting. Validate local tax, currency, document numbers, period locks and cash authority. Serialise group credit decisions. |
+| M3-T16–T24 | Report permitted quantities by owner. Match goods, title and invoice shares to traceable costs. Translate a frozen group snapshot under approved mappings. Reconcile and eliminate internal balances, turnover, cash movements and unsold margin. Release once on resale. Persist approved versions in a group-only journal. Reissue without changing member books. |
+| M3-T25–T31 | Scope route, container, output, file and adapter activity. Allocate pooled Customer Rebates to local owners once. Revalidate each subscription, page, job, export, search and drill-down. Prevent totals exposing unauthorised members. |
+| M3-T32–T36 | Rehearse upgrades, single-company and unrelated-tenant isolation, concurrent clients, asymmetric restore, replay and performance on the exact candidate. Check supported protocol versions, company-bound credentials and migration continuity. Keep pin changes dependent on actual qualification. |
+| M4-T01–T11 | Check scheduled work, providers, independent credentials, redacted alerts, restore, upgrades and revocation. Require the signed four-week three-company pilot and independent month-end reconciliation. Preserve P1–P10 and release sign-off. |
+
+The historical single-company checks do not qualify these capabilities. Record observed evidence under the existing tasks. Keep focused checks local and the existing minimal manual CI budget. No per-company jobs.
+
 ## Specification 1.7 · Customer Rebates and Insight business workflows
 
 Use the [commercial contract](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/INSIGHT_BUSINESS_WORKFLOWS.md) and [technical design](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#commercial-contract). Keep Team on native Flutter with one Rust/PostgreSQL authority. Extend the existing protocol and persistence with negotiated capabilities. No app, source-adapter or widget may issue an independent official posting. Preserve the current backend pin until an exact candidate pair passes qualification.
@@ -92,8 +109,8 @@ Use [the authoritative command contract](https://github.com/KevinBusuttil/neurad
 
 | Milestone | Backend work | Exit evidence |
 | --- | --- | --- |
-| M3 — Team RC | Refresh current capability and exact app/backend pin; qualify common trading/finance/stock commands, costs and reports; implement Transport Route, Route Feedback, returns, deposits, collections, free-text billing and Customer Rebates; qualify explicitly selected ordinary modules and reusable adoption/recovery | Approved configuration/source fixtures and exact GL/subledger results; actual command/report/permission evidence; PostgreSQL and MemStore as applicable; current Team integration, retry/concurrency/restore and selected device/native gates |
-| M4 — Team 1.0 | Resolve pilot findings, migrate/reconcile the first deployment, verify operational monitoring/restore/upgrade and close the commercial release pair | Accepted real multi-user/period-end evidence for enabled workflows, recoverability/support readiness, separate product release and customer data/cutover acceptance |
+| M3 — Team RC | Refresh current capability and exact app/backend pin; qualify group and single-company authority, intercompany operations, consolidation, trading, finance, stock, costs and reports; implement Transport Route, Route Feedback, returns, deposits, collections, free-text billing and Customer Rebates; qualify explicitly selected ordinary modules and reusable adoption/recovery | Approved configuration/source fixtures and exact GL/subledger results; actual command/report/permission evidence; PostgreSQL and MemStore as applicable; current Team integration, retry/concurrency/restore and selected device/native gates |
+| M4 — Team 1.0 | Resolve pilot findings, migrate/reconcile the first deployment, verify operational monitoring/restore/upgrade and close the commercial release pair | Accepted three-company, multi-user period-end evidence for enabled workflows, recoverability/support readiness, separate product release and customer data/cutover acceptance |
 
 No additional baseline, module or customer milestones are introduced. Solo-only
 features, embedded-host adoption and release work wait. Preserve existing Solo
