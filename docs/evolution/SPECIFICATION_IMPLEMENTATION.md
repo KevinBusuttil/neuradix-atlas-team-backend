@@ -4,7 +4,7 @@
 
 1 January 2027 · Target mapping. No new runtime implementation or acceptance claimed.
 
-The canonical [functional/technical specification v1.8](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The canonical [functional/technical specification v1.9](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [register index](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 are maintained in Team and mirrored in Solo. Use the same requirements; do not
 create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
@@ -56,6 +56,25 @@ Use the [Flutter desktop contract](https://github.com/KevinBusuttil/neuradix.atl
 | M4-T06/T07/T08/T09/T11 | Repeat affected permissions, recovery, upgrade, export and month-end reconciliation on the signed release. Keep real user and device evidence in the shared register. |
 
 The server already has internal voucher lookups. A company-wide mutation feed or client-only field hiding cannot satisfy these read requirements. Preserve history checkpoints, restore and disconnected till reconciliation when narrowing what a device may retain.
+
+<a id="finance-authority"></a>
+
+## Specification 1.9 · Financial completeness is mandatory for M3
+
+Use the canonical [finance contract](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/CORE_FINANCE.md), [transaction boundaries](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#finance-authority), [case register](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/finance/FINANCE_ACCEPTANCE.csv) and [M3 decision](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/CORE_FINANCE.md#gates). These are target obligations for the Rust/PostgreSQL authority. The linked [source review](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/CORE_FINANCE.md#review) is evidence of paths and risks only. Preserve the native Flutter application, its matching backend pin, server confirmation and the provisional offline till boundary. Do not fork the task register here.
+
+| Team tasks | Backend obligations | Required checks |
+| --- | --- | --- |
+| M3-T04–T08 | Replace binary monetary storage and permissive number conversion on authoritative paths. Negotiate checked decimal representations with explicit scale, bounds and rounding. Preserve signed debit and credit distributions, source IDs, rates, audit and policy. Stage legacy conversion in isolation and stop for unexplained changes. | FC01–FC06. Test unsupported versions, malformed values, reordered residuals, stale permissions and repeat or changed intent. Never issue numbers for rejected plans. |
+| M3-T10–T15, T31 | Expose eligible party items and action permissions. Keep original obligation, dated credit, cash, settlement, undo, fee, tax release, FX, stock and bank clearance separately traceable. Protect control accounts and original shares through approved sources. Apply typed authority to generated and imported entries. | FC07–FC26. Include independent invoice and goods events, unpaid expense and opening items, credits, refunds, discounts, deposits, bank imports and provider clearing with controlled inputs. |
+| M3-T06, T13 | Preserve serialised posting. Acquire the appropriate company and book locks, reload live source versions, signed unapplied shares, prior matches, fiscal state and grants before validating the final plan. Commit numbering, effects, match and operation outcome atomically. | On real PostgreSQL, pause two requests for 70 on a shared 100 before commit. Exactly one consumes 70. Keep 30 open. Reject the losing combined payment in full. Retain existing unmatched cash in a match-only race. Test cancellation, AP, retries and different keys. |
+| M3-T14–T24 | Preserve accounting, transaction and reporting currencies, control totals, tax dates, stock valuation, FX relief and group-only effects. Compute historical results using effective date and commit checkpoint. Persist each issued snapshot and mappings. | FC24–FC31. Match each source and GL side. Lock at expected revision, reject stale writes, transfer once and preserve both issued versions after corrections. Reconcile local statements before eliminating reciprocal entries. |
+| M3-T25–T34 | Preserve custody and primary Customer Rebate ownership, authorised statement recipients and scheduled occurrences. Isolate shadow rebuilds, backup comparisons and uncertain sends. Resolve aliases and supported party offsets without rewriting originals. | FC13, FC27 and FC32–FC33, FC35–FC40. Test controlled outages, replay and exact migration of ordinary and selected sources. Rebuilding twice must produce zero economic events. |
+| M3-T35/T36 | Execute the [worked inputs](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/finance/CORE_FINANCE_MONTH.json) through the pinned pair. Compare every voucher, distribution, authority result, GL and subledger, issued report and restored balance with independent expectations. | January AR 151, AP 72.40, bank 975, profit 96. February AR zero with January reproducible. Require separate fiscal reclose, group proof, real users and independent reconciliation. |
+
+For a historical query require tenant and company authority, book, effective range, recorded checkpoint or issued version, basis and currency. Return signed opening, movements and closing, gross items, unapplied amounts, rates and source references under one authorised snapshot. Validate access on detail, aggregate and export. Never derive historical ageing from a current outstanding column. Expose status, retry disposition, residual and reason after conflicts without disclosing denied records.
+
+M4-T01–T06 exercise signed delivery, live provider, scheduler, production recovery and access. M4-T07–T11 require FC34 on the existing four-week three-company pilot and independent accountant reconciliation. Requalify affected M3 outcomes for changes. Preserve all prior deployment, security and manual CI controls. Running the arithmetic-only example is insufficient for either milestone.
 
 ## Specification 1.8 · Multi-company core
 
@@ -109,7 +128,7 @@ Use [the authoritative command contract](https://github.com/KevinBusuttil/neurad
 
 | Milestone | Backend work | Exit evidence |
 | --- | --- | --- |
-| M3 — Team RC | Refresh current capability and exact app/backend pin; qualify group and single-company authority, intercompany operations, consolidation, trading, finance, stock, costs and reports; implement Transport Route, Route Feedback, returns, deposits, collections, free-text billing and Customer Rebates; qualify explicitly selected ordinary modules and reusable adoption/recovery | Approved configuration/source fixtures and exact GL/subledger results; actual command/report/permission evidence; PostgreSQL and MemStore as applicable; current Team integration, retry/concurrency/restore and selected device/native gates |
+| M3 — Team RC | Refresh current capability and exact app/backend pin; qualify group and single-company authority, intercompany operations, consolidation, trading, finance, stock, costs and reports; implement Transport Route, Route Feedback, returns, deposits, collections, free-text billing and Customer Rebates; qualify explicitly selected ordinary modules and reusable adoption/recovery | Approved configuration/source fixtures and exact GL/subledger results; actual command/report/permission evidence; PostgreSQL and MemStore as applicable; current Team integration, retry/concurrency/restore and selected device/native gates. [Financial completeness](#finance-authority) is required before RC. |
 | M4 — Team 1.0 | Resolve pilot findings, migrate/reconcile the first deployment, verify operational monitoring/restore/upgrade and close the commercial release pair | Accepted three-company, multi-user period-end evidence for enabled workflows, recoverability/support readiness, separate product release and customer data/cutover acceptance |
 
 No additional baseline, module or customer milestones are introduced. Solo-only

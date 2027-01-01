@@ -2,6 +2,8 @@
 
 **Current M3/M4 execution status:** the [canonical task register and evidence ledger](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) contains all 47 app/backend work packages. Use [M3 coordination](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/1) and [M4 coordination](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/2); backend-owned tasks live in the Team repository to avoid duplicate backlogs. M3: 3 completed, 28 partial, 5 outstanding. M4: 0 completed, 7 partial, 4 outstanding. Neither milestone is complete. Update evidence with exact server/client/pin revisions; historical container checks are not current pilot acceptance. CI remains manual-only.
 
+**M3 finance gate.** [The backend finance obligations](docs/evolution/SPECIFICATION_IMPLEMENTATION.md#finance-authority) require working, reconciled books on the pinned Flutter and Rust/PostgreSQL pair for Team RC. The existing Team issues own both the outstanding M3 decision and M4 pilot evidence.
+
 **Implementation cadence:** two active Team milestones (RC and 1.0), frequent
 local checks and manual hosted validation at milestone candidates. See
 [CI policy](docs/CI_POLICY.md); pushes and PRs no longer start this workflow.
