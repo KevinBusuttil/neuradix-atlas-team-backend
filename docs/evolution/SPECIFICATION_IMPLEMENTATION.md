@@ -1,12 +1,27 @@
 # Atlas Team backend — specification implementation
 
+<a id="independent-host"></a>
+## Specification 1.14 · 2 January 2027 · Mandatory server controls
+
+[Independent engineering](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/INDEPENDENT_ENGINEERING.md) · [Inventory Profiles](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/INVENTORY_PROFILES.md) · [Historical import](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/HISTORICAL_IMPORT.md)
+
+| Existing Team tasks | Rust and PostgreSQL handoff |
+| --- | --- |
+| T04–T08 | Store profile version and resolution on each authorised effect. Validate tenant, company, book, actor, date, exact signs, currency and source allocation under lock. Reject ambiguity before number allocation. Native behaviour must survive removal of every private reader. |
+| T09–T27 | Resolve distinct position components under a scoped unique constraint. Separate missing and inapplicable values. Enforce serial uniqueness, handling-unit custody, eligible claims, paired legs, distinct valuation pools, original age, adjustment attribution and ordered reversals. Rebuild quantity and amount projections independently. Run IP01–IP12 with economic event fixtures. |
+| T28–T31 | Keep extensions on typed commands with the same rights, posting boundaries and revalidation. Inspection mode cannot issue work. Scope grouped queries and totals before aggregation. |
+| T32–T34 | Expose versioned preview, commit, progress, resume, reconcile and incremental change operations. Bind approval to the package and target versions. Commit the effect, provenance and checkpoint atomically. Suppress normal outbound side effects on historical writes. Respect a single writer at activation. Run HI01–HI07 on populated PostgreSQL and on a fresh book. |
+| T35–T36 and M4 | Record precise server pin, native build, policies, control totals, timing, reviewer and unresolved defects. Require IE01–IE03 at RC and IE04 plus HI08 for field approval. Test restart and restoration twice in isolation. Record private deployment approval separately. |
+
+Existing financial, warehouse, trading, Studio, extension, pilot and release checks stay in force. Reuse the [Team decisions](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#independent-evidence) and shared manual CI round. These requirements carry no implementation or approval claim.
+
 **Current M3/M4 execution status:** the [canonical task register and evidence ledger](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md) contains all 47 app/backend work packages. Use [M3 coordination](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/1) and [M4 coordination](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/2); backend-owned tasks live in the Team repository to avoid duplicate backlogs. M3: 3 completed, 28 partial, 5 outstanding. M4: 0 completed, 7 partial, 4 outstanding. Neither milestone is complete. Update evidence with exact server/client/pin revisions; historical container checks are not current pilot acceptance. CI remains manual-only.
 
 **Five parallel workstreams.** Use the [Team calendar](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#parallel-workstreams) and existing issue leads for A finance and multi-company, B inventory and costing, C trading and rebates, D Flutter and distribution, and E migration and reconciliation. Agree shared server and schema changes before integration. Target M3 RC by 31 March, a four-week pilot through April month-end and M4 Team 1.0 readiness on **17 May 2027**. Retain the matching Flutter pin, mandatory M3 sales, purchasing, finance, stock, Studio and extension decisions, independent M4 approval and one coordinated manual validation round per candidate under [CI policy](../CI_POLICY.md). Deployment approval stays separate.
 
 1 January 2027 · Target mapping. No new runtime implementation or acceptance claimed.
 
-The canonical [functional/technical specification v1.13](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The canonical [functional/technical specification v1.14](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [register index](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 are maintained in Team and mirrored in Solo. Use the same requirements; do not
 create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
@@ -113,7 +128,7 @@ The reviewed item validation, single income-account resolution and restricted se
 
 ## Specification 1.6 · Transport Process and Routes
 
-Use the [Insight operating model](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/TRANSPORT_PROCESS_AND_ROUTES.md) and [Q13](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/WORKED_ACCEPTANCE_CASES.md#q13) in [M3-T25](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/27). Native Flutter uses the existing Rust/PostgreSQL authority. A Transport Route owns one run. Exclude an AX warehouse load or work hierarchy, parallel posting engine and external ERP runtime dependency. Preserve route-free sales, existing stock and accounting controls, offline POS and the current client pin. These are pending requirements.
+Use the [Insight operating model](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/TRANSPORT_PROCESS_AND_ROUTES.md) and [Q13](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/WORKED_ACCEPTANCE_CASES.md#q13) in [M3-T25](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/27). Native Flutter uses the existing Rust/PostgreSQL authority. A Transport Route owns one run. Exclude an additional warehouse load or work hierarchy, parallel posting engine and external ERP runtime dependency. Preserve route-free sales, existing stock and accounting controls, offline POS and the current client pin. These are pending requirements.
 
 | Ownership | Required server work and verification |
 | --- | --- |
@@ -149,16 +164,11 @@ not a prerequisite for improving a stable Team flow.
 | Optional common modules | Full production beyond mandatory W09 conversion and repacking, standard assets, POS/loyalty/payment import, basic projects/budgets, subcontracting and quality/service; automation must use official server commands | BP09/BP10; F12/F16–F22/F24; A21–A25/A28/A30 |
 | Adoption and operations throughout | Resumable source-neutral opening/history import, continuity of pending work, reporting projections, schema upgrades, backups/restores and measured bulk performance | F25/F26; J11; A36–A40/A43 |
 
-Country implementations, unrelated specialist AX handlers and bespoke facility
+Country implementations, unrelated specialist handlers and bespoke facility
 or insurance-document programmes remain deferred. Generic landed costs and
-configurable tax remain common capabilities. The full AX enum inventory is not
-a handler checklist; active common profiles require complete fixtures for their
-effects, reversals and settlements. An unknown live event fails before posting.
+configurable tax remain common capabilities. Active business policies require complete examples covering effects, reversals and settlements. An unknown live event fails before posting.
 
-Use the [AX settings and actual-usage extraction guide](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/AX2012_DATA_COLLECTION.md)
-to obtain configuration/usage evidence before choosing exact posting modes. Real
-extracts stay private; only generic requirements and synthetic fixtures enter
-the product repositories. This is M3 qualification work, not a new milestone.
+Use the [independent accounting cases](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/WORKED_ACCEPTANCE_CASES.md#q07) with synthetic data. Adapters, extraction permissions, real ledgers and mapping evidence belong in the restricted deployment project.
 
 Apply the [initial common posting profile](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/INITIAL_COMMON_POSTING_PROFILE.md)
 inside M3: ordinary returns independent of POS activation, selected rebate-to-AP,
@@ -167,7 +177,7 @@ profile-specific physical/negative-stock behaviour. Preserve classification-zero
 history and resolve the source context; zero does not mean no GL. Configuration
 and usage review is not source-to-voucher or implementation acceptance.
 
-Apply the [follow-up implementation handoff](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/POSTING_QUALIFICATION_FINDINGS.md): qualify both selected rebate outcomes, internal warehouse/transit and reversible BOM conversion; preserve cost cancellation lineage and signed corrections; resolve standard-cost settlement/GL roles through exact source links. Complete voucher output review is not source fixture or runtime acceptance. Start bounded work without another broad usage extract.
+Preserve both selected rebate outcomes, transfer and transit balances, reversible conversions, signed corrections and dated cost allocations. Verify the applicable policy independently.
 
 ## Technical obligations
 
@@ -192,7 +202,7 @@ Apply the [follow-up implementation handoff](https://github.com/KevinBusuttil/ne
   a financial posting or settlement.
 - Keep one candidate evidence record linking F/G/BP/A and existing fixture IDs
   to commands, schema/report files, policy/fixture versions, expected/actual
-  outcomes and exact revisions. Source inspection is not numerical AX parity.
+  outcomes and exact revisions. Source inspection is not numerical acceptance.
 
 <a id="stock-host"></a>
 

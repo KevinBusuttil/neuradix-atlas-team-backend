@@ -1,5 +1,7 @@
 # Atlas Team backend implementation
 
+**Independent development · 2 January 2027.** Apply [the engineering policy](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/INDEPENDENT_ENGINEERING.md) to staff and coding assistants. Begin from agreed outcomes, original designs and synthetic tests. Keep source exports, legacy SQL and role catalogues, schema maps, private routines and real records out of development prompts, worktrees used for generation, build inputs, tests and releases. Keep authorised readers and migrations in a separate restricted project. Record origin, decision, reviewer and independent expected results in the owning issue. Stop reuse of questionable material and send it for review. Continue unaffected work. Use [Inventory Profiles](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/INVENTORY_PROFILES.md) and [the neutral import contract](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/HISTORICAL_IMPORT.md) for all new stock and adoption work.
+
 Team is the active edition. Use two delivery milestones: M3 Team RC and M4
 Team 1.0. The baseline and small fixes are internal work, not new milestones.
 Start M3 with current app/backend evidence, then continue eligible implementation.
@@ -23,9 +25,9 @@ Read `docs/evolution/SPECIFICATION_IMPLEMENTATION.md` and its linked canonical
 specification before selecting implementation scope. Common trading/stock/finance
 comes first, then reusable delivery reconciliation/collections, returns/deposits
 and rebates. Select ordinary optional modules explicitly; country implementations
-and unrelated specialist AX paths remain deferred. Do not implement every enum.
+and unrelated specialist paths remain deferred. Do not implement every enum.
 Track command/profile/fixture/revision evidence in the existing Team baseline;
-static source inspection is not proof of configured AX equivalence.
+static source inspection is not proof of independent accounting acceptance.
 
 Use generic business names in code, schemas, API routes, flags, tests and labels.
 Keep reference-customer identities, account mappings, dates and source symbols in
