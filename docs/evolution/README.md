@@ -13,7 +13,7 @@ release or device/pilot gate.
 
 The canonical product documents now live in the integrated Atlas Team application, with identical versioned copies in Atlas Solo:
 
-- [Specification v1.10 and registers](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
+- [Specification v1.11 and registers](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 - [User functional specification and proposed screens](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/USER_FUNCTIONAL_SPECIFICATION.md)
 - [Required modern Atlas visual direction](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/VISUAL_DESIGN_SYSTEM.md)
 - [Mandatory M3 finance and M4 reconciliation](SPECIFICATION_IMPLEMENTATION.md#finance-authority)
@@ -27,6 +27,8 @@ The canonical product documents now live in the integrated Atlas Team applicatio
 - [Claude Code Phase 0 prompt](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/CLAUDE_CODE_PHASE_0.md)
 
 Maintain the shared product documents in Team and mirror them to Solo; do not introduce independent copies here. The backend implementation map assigns responsibilities without duplicating the feature contract. Evolution P0–P7 are distinct from the older Phase 2 coordination/Phase 3 posting labels in the backend README. Existing commercial release gates still apply.
+
+**Mandatory Team stock contract.** [Server responsibilities](SPECIFICATION_IMPLEMENTATION.md#stock-host) cover physical custody, inventory costing, controls and acceptance under the central Team issues. M3 requires the signed stock, finance and extension results on the same candidate. M4 retains the operational checks.
 
 ## Revised application ownership — 31 December 2026
 
