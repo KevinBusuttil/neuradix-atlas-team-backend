@@ -1,5 +1,11 @@
 # Atlas Team backend — specification implementation
 
+## Migration priority across M3 and M4
+
+Follow the [Team handoffs](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#migration-priority) and [acceptance record](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#migration-evidence). E starts M3-T32 with the other four streams. Agree the Rust staging, validation, authorised commit, retry and reconciliation commands for a linked synthetic sale by 15 January 2027. Retain the current pin and server authority. Keep private readers, mappings and data outside the product.
+
+Prove opening-only and full-history operation, cross-company isolation, interrupted replay and safe continuation. Supply measured results or explicit gaps by 25 February for the 26 February assessment. Keep the 28 February technical review, March candidate checks, April pilot and conditional 17 May target. Use the existing local-first CI policy and shared candidate rounds.
+
 <a id="asset-host"></a>
 ## Specification 1.16 · Mandatory fixed asset authority
 
@@ -178,7 +184,7 @@ Use [the authoritative command contract](https://github.com/KevinBusuttil/neurad
 | Milestone | Backend work | Exit evidence |
 | --- | --- | --- |
 | M3 — Team RC | Refresh current capability and exact app/backend pin; qualify group and single-company authority, intercompany operations, consolidation, trading, finance, stock, costs and reports; implement Transport Route, Route Feedback, returns, deposits, collections, free-text billing and Customer Rebates; qualify explicitly selected ordinary modules and reusable adoption/recovery | Approved configuration/source fixtures and exact GL/subledger results; actual command/report/permission evidence; PostgreSQL and MemStore as applicable; current Team integration, retry/concurrency/restore and selected device/native gates. [Financial completeness](#finance-authority) is required before RC. [Stock and warehouse completeness](#stock-host) including SW46 is mandatory. |
-| M4 — Team 1.0 | Resolve pilot findings, migrate/reconcile the first deployment, verify operational monitoring/restore/upgrade and close the commercial release pair | Accepted three-company, multi-user period-end evidence for enabled workflows, recoverability/support readiness, separate product release and customer data/cutover acceptance Confirm SW47 and SW48 on the signed pair. |
+| M4 — Team 1.0 | Resolve pilot findings, prove controlled handover and recovery on isolated copies, verify operational monitoring/restore/upgrade and close the commercial release pair | Accepted three-company, multi-user period-end evidence for enabled workflows, recoverability/support readiness, separate product release and customer data/cutover acceptance Confirm SW47 and SW48 on the signed pair. |
 
 No additional baseline, module or customer milestones are introduced. Solo-only
 features, embedded-host adoption and release work wait. Preserve existing Solo
