@@ -1,5 +1,21 @@
 # Atlas Team backend — specification implementation
 
+<a id="asset-host"></a>
+## Specification 1.16 · Mandatory fixed asset authority
+
+Apply the Team [fixed asset contract](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/CORE_FIXED_ASSETS.md), [record and command definitions](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/assets/ASSET_COMMANDS.md), [posting decisions](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/assets/ASSET_POSTING.csv) and [Team acceptance register](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#asset-evidence). These describe required work. The current backend pin and existing local-posting protection remain in force.
+
+| Host responsibility | Transaction and failure behaviour |
+| --- | --- |
+| Activation and data | Version company, book, policy and effective intervals. Preserve asset, component, tag, source, prior journal and custody identities. Keep dates of economic effect separate from recording time. Validate permitted policy changes and block retirement with unresolved obligations. |
+| Acquire and commission | Lock ordered, received, invoiced, credited, owned stock and construction shares as applicable. Preserve source, position, layer, serial and financial distributions. Consume a share once. Reject stale or duplicate claims and prevent any second tax, AP or inventory entry. |
+| Decide charges | The host computes due intervals and distribution in decimal amounts. Check approval snapshot, rights, expected revisions, owner, open period and charge entitlement. Enforce uniqueness across batch IDs and schedule revisions. Preserve old effects on re-estimate. Distinguish correction from a second charge. |
+| Commit and resume | Make each economic unit atomic with its authoritative state, allocations, voucher when due, receipt, audit and durable outgoing work. Reuse the receipt on a matching retry after access checks. Reject changed content. Resume unresolved units from durable status. Race charge against disposal. No local submit fallback. |
+| Physical and financial changes | Authorise observation and acceptance independently. Keep custody changes separate from derecognition. Post valuation, split, retirement, disposal and reversals against original shares. Trace the single factory allocation. Coordinate linked company events with separately balanced legs and explicit recovery. |
+| Query and continuity | Serve paged register and REP22 by authorised company, book and cutoff. Apply the same restrictions to totals, drill-through and exports. Prove book-to-GL and group bridges, next due rights after both import modes, old register quarantine, upgrade, backup and restore. |
+
+M3 requires FA01–56 and FA57 on the same recorded Flutter, Rust and PostgreSQL candidate as existing approvals. M4 requires FA58–60 on deployed and signed pairs. Keep all status and evidence in the existing Team issues. Run focused local checks under the existing manual CI policy. No runtime support is asserted by this specification.
+
 <a id="production-host"></a>
 ## Specification 1.15 · Required manufacturing and production planning authority
 
@@ -37,7 +53,7 @@ Existing financial, warehouse, trading, Studio, extension, pilot and release che
 
 1 January 2027 · Target mapping. No new runtime implementation or acceptance claimed.
 
-The canonical [functional/technical specification v1.15](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The canonical [functional/technical specification v1.16](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [register index](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 are maintained in Team and mirrored in Solo. Use the same requirements; do not
 create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
@@ -177,7 +193,7 @@ not a prerequisite for improving a stable Team flow.
 | Stock and accountant evidence | Stable source lines, goods/billing/payment allocations, original cost plus dated value adjustments, close replay safety, atomic stock/GL links, exact before/after/as-of reports and contribution | BP03; F13–F15/F23; G09/G10; A11–A20/A31; existing ACC/N/C fixtures |
 | Distribution | Transport Plan, Route, Stop, Load Line and Feedback. Typed release, warehouse, dispatch, capture, returns, containers, clearing, credits, custody and closure commands with exact source links and recoverable child operations | BP05/BP06/BP08 · F05/F09/F14/F28 · J12/A41 · Q13 |
 | Customer Rebates | One owner across CRA and legacy TIA, periodic claims, review, accrual, earlier credit adoption, customer and payable routes, source VAT, interrupted runs and linked corrections | BP07 · F09/F23/F25/F28 · G18 · J13/A26/A42 · Q14 |
-| Required factory and other common modules | Use official commands for production, finite scheduling, both subcontract directions, inspection and settlement. W09 works independently. Retain separate selection for assets, POS, projects, budgets and service variants. | BP09/BP10, F12/F16–F22/F24, A21–23 and applicable A24–25/A28/A30, MP01–60 |
+| Required factory and fixed assets plus selected modules | Use official commands for production, finite scheduling, both subcontract directions, inspection and settlement. W09 works independently. Require fixed assets through close and recovery. Retain separate selection for POS, projects, budgets and service variants. | BP09/BP10, F12/F16–F22/F24, A21–24 and applicable A25/A28/A30, MP01–60, FA01–60 |
 | Adoption and operations throughout | Resumable source-neutral opening/history import, continuity of pending work, reporting projections, schema upgrades, backups/restores and measured bulk performance | F25/F26; J11; A36–A40/A43 |
 
 Country implementations, unrelated specialist handlers and bespoke facility
