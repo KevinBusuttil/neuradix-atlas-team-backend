@@ -6,6 +6,23 @@ Follow the [Team handoffs](https://github.com/KevinBusuttil/neuradix.atlas.team.
 
 Prove opening-only and full-history operation, cross-company isolation, interrupted replay and safe continuation. Supply measured results or explicit gaps by 25 February for the 26 February assessment. Keep the 28 February technical review, March candidate checks, April pilot and conditional 17 May target. Use the existing local-first CI policy and shared candidate rounds.
 
+<a id="crm-host"></a>
+
+## Specification 1.21 · Complete CRM authority in M3
+
+Implement [F04, BP01 and J02](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md#crm-authority) through the existing Rust service and PostgreSQL. Follow the [record model](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/CORE_CRM.md#records), [transaction invariants](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/crm/CRM_COMMANDS.md) and [same Team evidence](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#crm-evidence). Require actual command handlers, migrations, tests and filtered read models. This document records required work. Current execution remains pending.
+
+| Owner | Required service behaviour and proof |
+| --- | --- |
+| A with E · #7–9, #33 | Resolve tenant, legal company, book, role, owner and contact-purpose grants at every read, decision and replay. Keep scoped timelines out of the company-wide pull and raw portal payload. Prove a marker cannot reach forbidden rows, fields, counts, attachments, search, logs, exports, restored stores or disconnected drafts. |
+| C with E · #11, #33 | Guard scoped external IDs and initial handover slots in addition to the request digest. Distinguish aliases from legal roles. Roll back after each internal write. A retry or competing key yields one authorised customer link, draft and timeline. Store audit and outbox with the result. |
+| C with B · #11, #19, #32 | Replace status-only portal selection with recipient-specific issued projections. Verify current revision, validity, grant and acceptance on every path including document reads. Race two opposite decisions. Offer ten, accept six and confirm four once. Protect the last two across sales, retail and project awards. |
+| C with D · #11, #31, #39 | Serialise stage, owner, response clocks, appointment capacity and campaign steps. An objection before send suppresses release. A copy leaves a reminder due. Hold unknown provider outcomes. Distinguish human responses, delivery and receipt. Require a working controlled transport in M3 and production operation in M4. |
+| A with C · #15, #26, #29 | Rebuild REP33–35 using effective and known-at cutoffs, rates, stable allocations and lawful visibility. Confirm zero speculative stock and financial effects. Trace every sales, correction and remuneration boundary to one source under [CE01–20](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/crm/CRM_EFFECTS.csv). |
+| D with E · #30, #33–36 | Authorise typed commands across Flutter, REST and extensions. Keep MCP read-only. Support both opening and full history with zero past sends. Prove restore, grant invalidation, projections and latency at agreed volume. |
+
+**Verification.** Use [CR01–56](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/crm/CRM_ACCEPTANCE.csv) and CE01–20 under #37. Require live database contention and restart tests plus CR57 on two physical devices under #38 with the exact client pin and candidate. Maintain the [five leads and migration-first handoffs](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#crm-delivery). Operate CR58–60 under #39–49, retaining existing gates and one planned manual hosted round per milestone. Never use an independent model check as release evidence.
+
 <a id="hr-host"></a>
 
 ## Specification 1.20 · Mandatory HR and payroll service
