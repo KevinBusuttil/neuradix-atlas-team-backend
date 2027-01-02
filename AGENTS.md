@@ -24,7 +24,8 @@ its companion repository without starting Solo's deferred release programme.
 Read `docs/evolution/SPECIFICATION_IMPLEMENTATION.md` and its linked canonical
 specification before selecting implementation scope. Common trading/stock/finance
 comes first, then reusable delivery reconciliation/collections, returns/deposits
-and rebates. Select ordinary optional modules explicitly; country implementations
+and rebates. Select ordinary optional modules explicitly. F27/G19 require HR,
+native Malta payroll and EU coverage controls in M3. Other country implementations
 and unrelated specialist paths remain deferred. Do not implement every enum.
 Track command/profile/fixture/revision evidence in the existing Team baseline;
 static source inspection is not proof of independent accounting acceptance.

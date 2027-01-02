@@ -6,6 +6,23 @@ Follow the [Team handoffs](https://github.com/KevinBusuttil/neuradix.atlas.team.
 
 Prove opening-only and full-history operation, cross-company isolation, interrupted replay and safe continuation. Supply measured results or explicit gaps by 25 February for the 26 February assessment. Keep the 28 February technical review, March candidate checks, April pilot and conditional 17 May target. Use the existing local-first CI policy and shared candidate rounds.
 
+<a id="hr-host"></a>
+
+## Specification 1.20 · Mandatory HR and payroll service
+
+Implement the [canonical command, state and precision contract](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/CORE_HR_AND_PAYROLL.md#4-operations-and-transaction-boundaries) under [Team #33](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/33), integrated by [#32](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/32). Keep the [single evidence register](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#hr-evidence). The prior inspection of Rust `979cf64` found generic posting and supplier-oriented settlement. It provided no native payroll acceptance. Block ambiguous employee routes immediately.
+
+| Rust and PostgreSQL boundary | Required evidence |
+| --- | --- |
+| Tenant, employer and permissions | Protect employment, compensation, cases, medical and banking records outside ordinary pull, snapshots, general projections and diagnostic paths. Explicit per-read entitlement, purpose, expiry, revoked-device refusal and safe GL aggregates. Test HP03–04, HP09 and HP52 across REST, read-only MCP, Studio and extensions. |
+| Effective data and approved hours | Model dates and revisions for contracts, eligibility, benefits, leave, evidence and work intervals. Prevent overlapping exclusive terms, repeated source rights and concurrent double use of leave. Verify dated EU decisions and hold unsupported coverage. |
+| Calculation and review | Version the Malta provider and native scopes, statutory sources, approved FS4 and weekly rights. Use exact quantities, fixed decimals, line traces and a checked ledger round trip. Authorise immutable revisions independently. Keep confidential results server-side. Compare HP17–35 to independent expectations. |
+| Publication and retry | Persist one request outcome and exclusive economic source claims separately. Recheck expected versions and dates under locks. Commit balances, obligations, allocable shares, journals, contribution weeks and gated output requests atomically. Inject conflicts and crashes before and after commit. |
+| Payments and close | Typed employee subledger and reservations, no supplier inference by direction. Prove the [collision, advance and March cases](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/WORKED_ACCEPTANCE_CASES.md#hr-run). Verify returned items, unknown responses, filing revisions, corrections and original cost ownership through HV01–32. |
+| Migration and recovery | #34 owns H06 provider, opening and full-history controls. Require exclusive handover, duplicate and overlap rejection, unpublished staging and comparison without effects. #35 verifies restore, suspended delivery and inquiry by original reference. #36 measures real volumes and p95. |
+
+M3 requires HP01–56 plus every posting decision at #37 and HP57 on two physical devices at #38. Keep the exact client pin and tested server revision with the evidence. M4 verifies HP58–60, including protected output services, two complete parallel cycles, month-end, separate historical year-end and both timed rehearsals. Keep all earlier gates, five streams and [manual CI](../CI_POLICY.md). No runtime result or change to a live employer is implied.
+
 <a id="rest-mcp-host"></a>
 
 ## Specification 1.19 · Mandatory REST API and MCP server
@@ -111,14 +128,14 @@ Existing financial, warehouse, trading, Studio, extension, pilot and release che
 
 1 January 2027 · Target mapping. No new runtime implementation or acceptance claimed.
 
-The canonical [functional/technical specification v1.19](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The canonical [functional/technical specification v1.20](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [register index](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 are maintained in Team and mirrored in Solo. Use the same requirements; do not
 create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
 owns sequencing and the single candidate scope/evidence record.
 
 The [user functional specification and screens](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/USER_FUNCTIONAL_SPECIFICATION.md)
-adds 82 proposed screen families, including 72 Team families, without changing
+defines 90 proposed screen families, including 80 Team families, without changing
 posting ownership or the financial/stock contracts. For each enabled Team screen,
 map required data, permissions, source allocations, command/recovery outcomes and
 report drill-down to actual backend endpoints and exact candidate evidence.
@@ -252,9 +269,10 @@ not a prerequisite for improving a stable Team flow.
 | Distribution | Transport Plan, Route, Stop, Load Line and Feedback. Typed release, warehouse, dispatch, capture, returns, containers, clearing, credits, custody and closure commands with exact source links and recoverable child operations | BP05/BP06/BP08 · F05/F09/F14/F28 · J12/A41 · Q13 |
 | Customer Rebates | One owner across CRA and legacy TIA, periodic claims, review, accrual, earlier credit adoption, customer and payable routes, source VAT, interrupted runs and linked corrections | BP07 · F09/F23/F25/F28 · G18 · J13/A26/A42 · Q14 |
 | Required factory, fixed assets, projects and retail plus selected modules | Use official commands for production, finite scheduling, both subcontract directions, inspection and settlement. W09 works independently. Require fixed assets and projects through close and recovery. Require standard retail in M3. Keep company activation, wider budgets and additional service variants selectable. | BP09/BP10, F12/F16–F24, A21–25/A28/A30–31, MP01–60, FA01–60, PJ01–60, RT01–60 and RV01–32 |
+| HR and payroll | Restricted employment and pay service, dated Malta calculations, EU mobility and privacy, provider continuity, employee settlement and annual close. | F27, G19, J18, REP30–32, HP01–60 and HV01–32 |
 | Adoption and operations throughout | Resumable source-neutral opening/history import, continuity of pending work, reporting projections, schema upgrades, backups/restores and measured bulk performance | F25/F26; J11; A36–A40/A43 |
 
-Country implementations, unrelated specialist handlers and bespoke facility
+Country implementations outside F27, unrelated specialist handlers and bespoke facility
 or insurance-document programmes remain deferred. Generic landed costs and
 configurable tax remain common capabilities. Active business policies require complete examples covering effects, reversals and settlements. An unknown live event fails before posting.
 
