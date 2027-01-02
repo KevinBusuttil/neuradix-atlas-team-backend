@@ -1,5 +1,7 @@
 # Atlas evolution — Team backend responsibilities
 
+**Team M3 · Specification 1.15 · 2 January 2027.** [Manufacturing and planning completeness](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/CORE_MANUFACTURING_AND_PLANNING.md#gates) is mandatory. [Commands](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/production/PRODUCTION_COMMANDS.md) · [Acceptance](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/production/README.md) · [Task mapping](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/production/PRODUCTION_WORKSTREAMS.csv). Qualify native Flutter against the pinned Rust host. Require MP01–57 before the RC and MP58–60 in M4. Retain five workstreams and minimal manual CI. See [host responsibilities](SPECIFICATION_IMPLEMENTATION.md#production-host).
+
 **Team M3 · Specification 1.14.** Follow the [independent server contract](SPECIFICATION_IMPLEMENTATION.md#independent-host) for native accounting, Inventory Profiles and source-neutral historical import. The [Team evidence record](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#independent-evidence) governs acceptance and manual CI.
 
 **Sales and purchasing completeness is mandatory for Team M3.** See the [server responsibilities](SPECIFICATION_IMPLEMENTATION.md#trading-host), [60 checks](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/trading/README.md) and [shared evidence](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#trading-evidence). Keep the existing five workstreams, native Flutter and manual validation.
@@ -17,7 +19,7 @@ release or device/pilot gate.
 
 The canonical product documents now live in the integrated Atlas Team application, with identical versioned copies in Atlas Solo:
 
-- [Specification v1.14 and registers](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
+- [Specification v1.15 and registers](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 - [User functional specification and proposed screens](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/USER_FUNCTIONAL_SPECIFICATION.md)
 - [Required modern Atlas visual direction](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/VISUAL_DESIGN_SYSTEM.md)
 - [Mandatory M3 finance and M4 reconciliation](SPECIFICATION_IMPLEMENTATION.md#finance-authority)

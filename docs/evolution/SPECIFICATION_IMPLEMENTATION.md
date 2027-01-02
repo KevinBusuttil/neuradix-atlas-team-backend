@@ -1,5 +1,21 @@
 # Atlas Team backend — specification implementation
 
+<a id="production-host"></a>
+## Specification 1.15 · Required manufacturing and production planning authority
+
+**2 January 2027 · Team M3.** Use the [canonical behaviour](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/CORE_MANUFACTURING_AND_PLANNING.md), [records and command rules](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/production/PRODUCTION_COMMANDS.md), [worked order](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/WORKED_ACCEPTANCE_CASES.md#production-run) and [Team tracker](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#production-evidence). These describe required behaviour. No new endpoint or backend revision is claimed.
+
+| Owner and boundary | Required Rust and PostgreSQL behaviour |
+| --- | --- |
+| #6–10 and #32 · configuration | Scope every key and authorisation to tenant, company and relevant site and book. Freeze effective method, routing, units, yield, lot, inspection and policy versions. Deny invalid cycles, conflicting revisions and unauthorised release. Preserve inactive history. |
+| #11–13 and #32 · plan | Snapshot dated eligible supply, demand and forecast consumption. Use exact quantities, lot rounding, time fences and pegged demand shares. Respect shift calendars, downtime, setup and alternatives. Distinguish an infeasible result from an executable promise. Persist input version and repeatable output. Simulation cannot post. |
+| #8, #18–21 and #32 · commitment | Revalidate at approval. Lock proposal share, live demand, order claim and resource interval in stable order. Reject stale or overlapping work. A unique firming request consumes its quantity once. Preserve protected shares when no physical movement occurs. |
+| #19, #32–33 · execution | Receive a stable operation, assignment and declaration identity plus expected revision and payload. Validate rights, period, quantity and inspection. Atomically persist progress, actual consumption, lot links, stock, cost, balanced financial effects, receipt, audit and outbox. Return the committed outcome on identical retry. Reject changed content. Never complete an order on a draft or failed posting. |
+| #10, #15–17, #22–26 · economics | Use stored allocations to net measured use from cumulative consumption. Carry loss, joint output, supplier custody and service charges explicitly. Reconcile actual, standard and correction paths by book, order, original layer and period. Preserve original values and exact reversal links. |
+| #30–36 · clients and recovery | Apply the same rules to native Flutter, Studio, extensions, controlled imports and approved execution clients. Protect cost visibility. Distinguish queue from receipt after failure, restart, revocation, restore or upgrade. Reconcile openings and portable full history without replay. |
+
+**M3-T35/T36.** Prove MP01–57 on the pinned pair. Include two competing devices, lost reply, duplicate across channels, failure between writes, dated settlement and reversal. **M4.** Verify MP58–60 on release infrastructure, real factory pilot and signed release. Keep all five streams, existing gates and one planned manual CI round per milestone. [Procedures and assignments](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/production/README.md).
+
 <a id="independent-host"></a>
 ## Specification 1.14 · 2 January 2027 · Mandatory server controls
 
@@ -21,7 +37,7 @@ Existing financial, warehouse, trading, Studio, extension, pilot and release che
 
 1 January 2027 · Target mapping. No new runtime implementation or acceptance claimed.
 
-The canonical [functional/technical specification v1.14](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The canonical [functional/technical specification v1.15](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [register index](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 are maintained in Team and mirrored in Solo. Use the same requirements; do not
 create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
@@ -161,7 +177,7 @@ not a prerequisite for improving a stable Team flow.
 | Stock and accountant evidence | Stable source lines, goods/billing/payment allocations, original cost plus dated value adjustments, close replay safety, atomic stock/GL links, exact before/after/as-of reports and contribution | BP03; F13–F15/F23; G09/G10; A11–A20/A31; existing ACC/N/C fixtures |
 | Distribution | Transport Plan, Route, Stop, Load Line and Feedback. Typed release, warehouse, dispatch, capture, returns, containers, clearing, credits, custody and closure commands with exact source links and recoverable child operations | BP05/BP06/BP08 · F05/F09/F14/F28 · J12/A41 · Q13 |
 | Customer Rebates | One owner across CRA and legacy TIA, periodic claims, review, accrual, earlier credit adoption, customer and payable routes, source VAT, interrupted runs and linked corrections | BP07 · F09/F23/F25/F28 · G18 · J13/A26/A42 · Q14 |
-| Optional common modules | Full production beyond mandatory W09 conversion and repacking, standard assets, POS/loyalty/payment import, basic projects/budgets, subcontracting and quality/service; automation must use official server commands | BP09/BP10; F12/F16–F22/F24; A21–A25/A28/A30 |
+| Required factory and other common modules | Use official commands for production, finite scheduling, both subcontract directions, inspection and settlement. W09 works independently. Retain separate selection for assets, POS, projects, budgets and service variants. | BP09/BP10, F12/F16–F22/F24, A21–23 and applicable A24–25/A28/A30, MP01–60 |
 | Adoption and operations throughout | Resumable source-neutral opening/history import, continuity of pending work, reporting projections, schema upgrades, backups/restores and measured bulk performance | F25/F26; J11; A36–A40/A43 |
 
 Country implementations, unrelated specialist handlers and bespoke facility
