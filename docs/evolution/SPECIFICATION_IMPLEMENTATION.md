@@ -6,6 +6,25 @@ Follow the [Team handoffs](https://github.com/KevinBusuttil/neuradix.atlas.team.
 
 Prove opening-only and full-history operation, cross-company isolation, interrupted replay and safe continuation. Supply measured results or explicit gaps by 25 February for the 26 February assessment. Keep the 28 February technical review, March candidate checks, April pilot and conditional 17 May target. Use the existing local-first CI policy and shared candidate rounds.
 
+<a id="rest-mcp-host"></a>
+
+## Specification 1.19 · Mandatory REST API and MCP server
+
+Implement [F24](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/REST_AND_MCP.md) in M3 under [Team #33](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/issues/33) with the [existing assignments](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/integrations/REST_MCP_WORKSTREAMS.csv). Both interfaces must pass with the pinned Flutter application. Team [evidence](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#rest-mcp-evidence) remains authoritative. No independent backend backlog or release date.
+
+**Inspection baseline · 5dfc9537 · implementation pending.** Existing Axum sync and business actions, membership checks and projections are useful starting points. Their existence does not qualify generic resource discovery, an OpenAPI contract or a working MCP client. Recheck the following paths on the implementation revision.
+
+| Area | Required Rust work and verification |
+| --- | --- |
+| Router and versions | In `src/api.rs` integrate [REST v1](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/REST_AND_MCP.md#rest-resource-contract) and separately enabled `/mcp`. Package the local stdio server with the same query policy. Preserve `src/protocol.rs` and `contract/team_protocol.json` compatibility. Version these adapters independently of native `X-Atlas-Protocol` 3. |
+| Identity and grants | Extend the trusted boundary around `src/auth.rs`. Require explicit service enrolment or delegated identity. Intersect channel, scope, role, company, book, record, field, expiry and action. No borrowed device ID or token forwarding. Recheck on every request and replay. |
+| Registry and queries | Resolve the approved type, extension revision and permitted fields before dispatch. Build safe projections from `src/projection.rs` and authoritative domain views. Add bounded keyset reads to `src/store/mod.rs` and both implementations, including `src/store/pg.rs`. Never expose raw payloads or page an unbounded `company_documents` result in memory. |
+| Commands | Validate draft writes and allowlisted actions in the normal Rust host and posting engine under the same locks and approval rules as Flutter. Commit operation identity, exact result, audit, financial effects and outbox atomically. Reject conflicting intent, duplicate economic events, stale revision, inactive extension and generic posted writes. |
+| Tool boundary | Implement [MCP](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/REST_AND_MCP.md#mcp-server-contract) using read-only interfaces for `atlas_describe`, `atlas_list` and `atlas_get`. No command dispatcher, arbitrary URL or database handle in a tool. Match the REST read model and limit output. Require real clients on both transports and independent access tests. |
+| Continuity | Expose committed historical checkpoints only. Keep the importer and client-specific extraction separate. Match [HI03 and the retry case](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/WORKED_ACCEPTANCE_CASES.md#rest-mcp-run). Test overload during ingestion, restart, permission changes and restoration in isolation. |
+
+Use [RM01–24](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/integrations/REST_MCP_ACCEPTANCE.csv). Run focused local protocol, contract drift, store parity, PostgreSQL races, permissions, restore and compatibility checks. For #37 require RM01–20 by 24 March. #38 requires RM21 on 26 March for the conditional 31 March RC. After M3 acceptance, verify RM22–24 through the existing pilot, upgrade, support and signed release review. Preserve the 17 May 2027 target, five workstreams and [minimal manual CI](../CI_POLICY.md).
+
 <a id="retail-host"></a>
 
 ## Specification 1.18 · Mandatory POS and retail authority
@@ -92,7 +111,7 @@ Existing financial, warehouse, trading, Studio, extension, pilot and release che
 
 1 January 2027 · Target mapping. No new runtime implementation or acceptance claimed.
 
-The canonical [functional/technical specification v1.18](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The canonical [functional/technical specification v1.19](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [register index](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 are maintained in Team and mirrored in Solo. Use the same requirements; do not
 create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
@@ -216,8 +235,8 @@ Use [the authoritative command contract](https://github.com/KevinBusuttil/neurad
 
 | Milestone | Backend work | Exit evidence |
 | --- | --- | --- |
-| M3 — Team RC | Require [retail authority](#retail-host) through RT57. Refresh current capability and exact app/backend pin; qualify group and single-company authority, intercompany operations, consolidation, trading, finance, stock, costs and reports; implement Transport Route, Route Feedback, returns, deposits, collections, free-text billing and Customer Rebates; qualify explicitly selected ordinary modules and reusable adoption/recovery | Approved configuration/source fixtures and exact GL/subledger results; actual command/report/permission evidence; PostgreSQL and MemStore as applicable; current Team integration, retry/concurrency/restore and selected device/native gates. [Financial completeness](#finance-authority) is required before RC. [Stock and warehouse completeness](#stock-host) including SW46 is mandatory. |
-| M4 — Team 1.0 | Require RT58–60, including a live outlet at month-end. Resolve pilot findings, prove controlled handover and recovery on isolated copies, verify operational monitoring/restore/upgrade and close the commercial release pair | Accepted three-company, multi-user period-end evidence for enabled workflows, recoverability/support readiness, separate product release and customer data/cutover acceptance. Confirm SW47 and SW48 on the signed pair. |
+| M3 — Team RC | Require [REST and MCP](#rest-mcp-host) through RM21. Require [retail authority](#retail-host) through RT57. Refresh current capability and exact app/backend pin; qualify group and single-company authority, intercompany operations, consolidation, trading, finance, stock, costs and reports; implement Transport Route, Route Feedback, returns, deposits, collections, free-text billing and Customer Rebates; qualify explicitly selected ordinary modules and reusable adoption/recovery | Approved configuration/source fixtures and exact GL/subledger results; actual command/report/permission evidence; PostgreSQL and MemStore as applicable; current Team integration, retry/concurrency/restore and selected device/native gates. [Financial completeness](#finance-authority) is required before RC. [Stock and warehouse completeness](#stock-host) including SW46 is mandatory. |
+| M4 — Team 1.0 | Require RM22–24 on accepted interfaces. Require RT58–60, including a live outlet at month-end. Resolve pilot findings, prove controlled handover and recovery on isolated copies, verify operational monitoring/restore/upgrade and close the commercial release pair | Accepted three-company, multi-user period-end evidence for enabled workflows, recoverability/support readiness, separate product release and customer data/cutover acceptance. Confirm SW47 and SW48 on the signed pair. |
 
 No additional baseline, module or customer milestones are introduced. Solo-only
 features, embedded-host adoption and release work wait. Preserve existing Solo
