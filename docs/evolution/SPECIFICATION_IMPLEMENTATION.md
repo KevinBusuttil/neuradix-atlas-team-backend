@@ -6,6 +6,22 @@ Follow the [Team handoffs](https://github.com/KevinBusuttil/neuradix.atlas.team.
 
 Prove opening-only and full-history operation, cross-company isolation, interrupted replay and safe continuation. Supply measured results or explicit gaps by 25 February for the 26 February assessment. Keep the 28 February technical review, March candidate checks, April pilot and conditional 17 May target. Use the existing local-first CI policy and shared candidate rounds.
 
+<a id="project-host"></a>
+## Specification 1.17 · Mandatory project management and costing
+
+Apply the Team [project requirements](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/CORE_PROJECT_MANAGEMENT_AND_COSTING.md#gates), [data, transaction and query contract](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/projects/PROJECT_COMMANDS.md), [posting decisions](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/projects/PROJECT_POSTING.csv) and [Team acceptance register](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#project-evidence). Retain the current backend pin and existing protection against local posting. The following responsibilities are pending implementation and proof.
+
+| Host responsibility | Transaction and failure behaviour |
+| --- | --- |
+| Agreement, task and resource | Validate company, book, authority, expected version and effective policy for each change. Keep quote and award shares, plan revisions, calendars and dependencies. Reject cycles and conflicting bookings across factory and projects. Protect approved work on hold or closure. |
+| Commitment and cost | Use decimal amounts and ordered locks on funding, revision, budget and original source shares. Control changes and concurrent spend. Recognise an accepted receipt once, transfer the accrual at matching and assign only the variance as incremental cost. Trace exact stock, service, time, overhead and capital distributions and their corrections. |
+| Billing | Recompute approval, eligibility, date, charge rate, cap, funding and remaining units at reservation and again at posting. Lock current rights and reservations. Release unused shares on cancellation or expiry. Commit the official invoice, source applications, tax and party entries, balanced journal, audit, receipt and durable dispatch together. A draft cannot consume a billing right. |
+| Retry and recovery | Scope command keys by tenant and company. After checking current rights, return the original result for the same intent. Reject changed content, stale state and competing overclaim, including a different key. Roll back incomplete transactions. Resume external delivery through durable status. Quarantine ambiguous legacy links on upgrade. |
+| Recognition and close | Evaluate performance evidence and approved cost policy independently of billing. Reconcile contract positions, receivables, retention, cash, obligations, WIP and disposals at each cutoff. Keep internal work free of customer revenue. Transfer eligible construction once. Require authorised reopening and linked corrections. |
+| Queries and migration | Apply row and field authority to reports, sums, exports and drill-through. Prove REP23 and REP24 on original and restated cutoffs. In both import modes preserve consumed, held and available work, continuing costs, journal IDs and pending actions. Reconcile the next invoice after interruption and restore. |
+
+Use the same identified native Flutter, Rust and PostgreSQL candidate as other M3 decisions. Prove PJ01–56, PV01–32 and PJ57. Verify PJ58–60 on release configurations and the signed pair in M4. Keep evidence in Team. Use focused local checks and the existing manual CI policy.
+
 <a id="asset-host"></a>
 ## Specification 1.16 · Mandatory fixed asset authority
 
@@ -59,7 +75,7 @@ Existing financial, warehouse, trading, Studio, extension, pilot and release che
 
 1 January 2027 · Target mapping. No new runtime implementation or acceptance claimed.
 
-The canonical [functional/technical specification v1.16](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The canonical [functional/technical specification v1.17](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [register index](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 are maintained in Team and mirrored in Solo. Use the same requirements; do not
 create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
@@ -199,7 +215,7 @@ not a prerequisite for improving a stable Team flow.
 | Stock and accountant evidence | Stable source lines, goods/billing/payment allocations, original cost plus dated value adjustments, close replay safety, atomic stock/GL links, exact before/after/as-of reports and contribution | BP03; F13–F15/F23; G09/G10; A11–A20/A31; existing ACC/N/C fixtures |
 | Distribution | Transport Plan, Route, Stop, Load Line and Feedback. Typed release, warehouse, dispatch, capture, returns, containers, clearing, credits, custody and closure commands with exact source links and recoverable child operations | BP05/BP06/BP08 · F05/F09/F14/F28 · J12/A41 · Q13 |
 | Customer Rebates | One owner across CRA and legacy TIA, periodic claims, review, accrual, earlier credit adoption, customer and payable routes, source VAT, interrupted runs and linked corrections | BP07 · F09/F23/F25/F28 · G18 · J13/A26/A42 · Q14 |
-| Required factory and fixed assets plus selected modules | Use official commands for production, finite scheduling, both subcontract directions, inspection and settlement. W09 works independently. Require fixed assets through close and recovery. Retain separate selection for POS, projects, budgets and service variants. | BP09/BP10, F12/F16–F22/F24, A21–24 and applicable A25/A28/A30, MP01–60, FA01–60 |
+| Required factory, fixed assets and projects plus selected modules | Use official commands for production, finite scheduling, both subcontract directions, inspection and settlement. W09 works independently. Require fixed assets and projects through close and recovery. Keep POS, wider budgets and additional service variants separately selectable. | BP09/BP10, F12/F16–F24, A21–25/A30–31 and applicable A28, MP01–60, FA01–60, PJ01–60 |
 | Adoption and operations throughout | Resumable source-neutral opening/history import, continuity of pending work, reporting projections, schema upgrades, backups/restores and measured bulk performance | F25/F26; J11; A36–A40/A43 |
 
 Country implementations, unrelated specialist handlers and bespoke facility
