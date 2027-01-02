@@ -6,6 +6,23 @@ Follow the [Team handoffs](https://github.com/KevinBusuttil/neuradix.atlas.team.
 
 Prove opening-only and full-history operation, cross-company isolation, interrupted replay and safe continuation. Supply measured results or explicit gaps by 25 February for the 26 February assessment. Keep the 28 February technical review, March candidate checks, April pilot and conditional 17 May target. Use the existing local-first CI policy and shared candidate rounds.
 
+<a id="retail-host"></a>
+
+## Specification 1.18 · Mandatory POS and retail authority
+
+Use the [Team contract](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/CORE_POS_AND_RETAIL.md#gates), [records, commands and transaction rules](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/retail/RETAIL_COMMANDS.md), [posting decisions](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/retail/RETAIL_POSTING.csv) and [Team task register](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/evolution/phase-0/TEAM_ACCEPTANCE_BASELINE.md#retail-evidence). These are required outcomes. Implementation and application evidence are pending.
+
+| Rust and PostgreSQL boundary | Required decision and failure case |
+| --- | --- |
+| Assignment and price | Verify legal issuer, book, store, till, active operator, series, device, session and effective policy. Deny stale or cross-company reuse. Make accepted tax, discounts and unit amounts agree through issue and return. |
+| Issue and payment | Lock stock and residual rights. Commit the economic facts, receipt decision and durable outward intent atomically. Reuse the result on identical replay. Refuse altered content. Query an uncertain terminal by original reference. Preserve gross tender, change, cash retained and clearing separately. |
+| Offline confirmation | Admit only the governed till exception. Protect local issued evidence, series and pending operations. Recover lost replies, shortages, revoked devices and late work explicitly. No general client posting fallback. |
+| Returns and settlement | Allocate partial claims by original line, tender and cost. Prevent double redemption across tills and channels. Separate exchange, stock disposition, liabilities, commissions, fees, chargebacks and bank settlement. |
+| Shift and custody | Reconcile numbers, pending work, count, custody and approvals. Publish one immutable server-confirmed Z. Link corrections and retain open clearing. Never recreate revenue from a statement or close. |
+| Continuity and reporting | Compare fresh, opening and historical stores. Replay after failure or upgrade without duplicated effects. Link REP26 to original receipt, settlement, voucher, stock cost and balances with scoped permissions. |
+
+Prove [RT01–57](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/retail/RETAIL_ACCEPTANCE.csv) and RV01–32 in M3 on the pinned pair. Include real PostgreSQL concurrency, injected failures and the [worked shift](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/WORKED_ACCEPTANCE_CASES.md#retail-run). M4 requires RT58–60 with actual retail month-end and signed recovery evidence. Retain all prior gates, migration priority, native Flutter, the Rust/PostgreSQL Team service, two milestones and five workstreams. Use local checks first and one planned coordinated manual CI round per milestone. Reforecast any missed dependency.
+
 <a id="project-host"></a>
 ## Specification 1.17 · Mandatory project management and costing
 
@@ -75,7 +92,7 @@ Existing financial, warehouse, trading, Studio, extension, pilot and release che
 
 1 January 2027 · Target mapping. No new runtime implementation or acceptance claimed.
 
-The canonical [functional/technical specification v1.17](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
+The canonical [functional/technical specification v1.18](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/FUNCTIONAL_AND_TECHNICAL_SPECIFICATION.md)
 and [register index](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/specification/README.md)
 are maintained in Team and mirrored in Solo. Use the same requirements; do not
 create a second backend feature specification. [The Team delivery plan](https://github.com/KevinBusuttil/neuradix.atlas.team.flutter/blob/main/docs/team/TEAM_FIRST_DELIVERY_PLAN.md#specification-and-implementation-order)
@@ -199,8 +216,8 @@ Use [the authoritative command contract](https://github.com/KevinBusuttil/neurad
 
 | Milestone | Backend work | Exit evidence |
 | --- | --- | --- |
-| M3 — Team RC | Refresh current capability and exact app/backend pin; qualify group and single-company authority, intercompany operations, consolidation, trading, finance, stock, costs and reports; implement Transport Route, Route Feedback, returns, deposits, collections, free-text billing and Customer Rebates; qualify explicitly selected ordinary modules and reusable adoption/recovery | Approved configuration/source fixtures and exact GL/subledger results; actual command/report/permission evidence; PostgreSQL and MemStore as applicable; current Team integration, retry/concurrency/restore and selected device/native gates. [Financial completeness](#finance-authority) is required before RC. [Stock and warehouse completeness](#stock-host) including SW46 is mandatory. |
-| M4 — Team 1.0 | Resolve pilot findings, prove controlled handover and recovery on isolated copies, verify operational monitoring/restore/upgrade and close the commercial release pair | Accepted three-company, multi-user period-end evidence for enabled workflows, recoverability/support readiness, separate product release and customer data/cutover acceptance Confirm SW47 and SW48 on the signed pair. |
+| M3 — Team RC | Require [retail authority](#retail-host) through RT57. Refresh current capability and exact app/backend pin; qualify group and single-company authority, intercompany operations, consolidation, trading, finance, stock, costs and reports; implement Transport Route, Route Feedback, returns, deposits, collections, free-text billing and Customer Rebates; qualify explicitly selected ordinary modules and reusable adoption/recovery | Approved configuration/source fixtures and exact GL/subledger results; actual command/report/permission evidence; PostgreSQL and MemStore as applicable; current Team integration, retry/concurrency/restore and selected device/native gates. [Financial completeness](#finance-authority) is required before RC. [Stock and warehouse completeness](#stock-host) including SW46 is mandatory. |
+| M4 — Team 1.0 | Require RT58–60, including a live outlet at month-end. Resolve pilot findings, prove controlled handover and recovery on isolated copies, verify operational monitoring/restore/upgrade and close the commercial release pair | Accepted three-company, multi-user period-end evidence for enabled workflows, recoverability/support readiness, separate product release and customer data/cutover acceptance. Confirm SW47 and SW48 on the signed pair. |
 
 No additional baseline, module or customer milestones are introduced. Solo-only
 features, embedded-host adoption and release work wait. Preserve existing Solo
@@ -215,7 +232,7 @@ not a prerequisite for improving a stable Team flow.
 | Stock and accountant evidence | Stable source lines, goods/billing/payment allocations, original cost plus dated value adjustments, close replay safety, atomic stock/GL links, exact before/after/as-of reports and contribution | BP03; F13–F15/F23; G09/G10; A11–A20/A31; existing ACC/N/C fixtures |
 | Distribution | Transport Plan, Route, Stop, Load Line and Feedback. Typed release, warehouse, dispatch, capture, returns, containers, clearing, credits, custody and closure commands with exact source links and recoverable child operations | BP05/BP06/BP08 · F05/F09/F14/F28 · J12/A41 · Q13 |
 | Customer Rebates | One owner across CRA and legacy TIA, periodic claims, review, accrual, earlier credit adoption, customer and payable routes, source VAT, interrupted runs and linked corrections | BP07 · F09/F23/F25/F28 · G18 · J13/A26/A42 · Q14 |
-| Required factory, fixed assets and projects plus selected modules | Use official commands for production, finite scheduling, both subcontract directions, inspection and settlement. W09 works independently. Require fixed assets and projects through close and recovery. Keep POS, wider budgets and additional service variants separately selectable. | BP09/BP10, F12/F16–F24, A21–25/A30–31 and applicable A28, MP01–60, FA01–60, PJ01–60 |
+| Required factory, fixed assets, projects and retail plus selected modules | Use official commands for production, finite scheduling, both subcontract directions, inspection and settlement. W09 works independently. Require fixed assets and projects through close and recovery. Require standard retail in M3. Keep company activation, wider budgets and additional service variants selectable. | BP09/BP10, F12/F16–F24, A21–25/A28/A30–31, MP01–60, FA01–60, PJ01–60, RT01–60 and RV01–32 |
 | Adoption and operations throughout | Resumable source-neutral opening/history import, continuity of pending work, reporting projections, schema upgrades, backups/restores and measured bulk performance | F25/F26; J11; A36–A40/A43 |
 
 Country implementations, unrelated specialist handlers and bespoke facility
